@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>CPE49 純 C 語言解題手冊</title><style>*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f7f8fa;color:#202124;font:16px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Noto Sans TC",sans-serif}main{max-width:800px;margin:auto;padding:16px 14px 60px}h1{font-size:27px;line-height:1.3;margin:8px 0}h2{font-size:21px;line-height:1.4;margin:0 0 8px}h3{font-size:17px;margin:12px 0 6px}p{margin:8px 0}a{color:#145a9c;text-decoration:none}a:hover{text-decoration:underline}.intro,.problem,.index{background:white;border:1px solid #dce1e8;border-radius:12px;padding:15px;margin:14px 0}.small{color:#596575;font-size:13px}.tag{font-size:12px;color:#435366;font-weight:650}.tip{padding:9px 11px;background:#f1f4f7;border-radius:6px}pre{background:#17212d;color:#e9edf3;padding:12px 10px;border-radius:8px;overflow:auto;font:13px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;tab-size:4;margin:8px 0;white-space:pre}code{font-family:inherit}.nav{display:flex;gap:8px;flex-wrap:wrap}.nav a{border:1px solid #cbd5e1;padding:5px 9px;border-radius:7px;font-size:14px}.index-list{display:grid;grid-template-columns:1fr;gap:0}.index-list a{padding:8px 0;border-bottom:1px solid #edf0f2;line-height:1.35}.index-list small{display:block;color:#65717e}button,input,select{font:inherit}button{background:#fff;border:1px solid #aeb9c6;border-radius:7px;padding:5px 10px;cursor:pointer;color:#243448}input,select{width:100%;padding:10px;border:1px solid #aeb9c6;border-radius:8px;background:white;color:#202124;margin:4px 0}.top{position:sticky;top:0;background:#f7f8fa;padding:6px 0;z-index:1;display:flex;gap:7px;align-items:center}.top input{flex:1;min-width:0}.top select{width:105px}summary{cursor:pointer;font-weight:600}details{margin:9px 0}.code-head{display:flex;justify-content:space-between;align-items:center;gap:8px}.problem{scroll-margin-top:80px}.done{font-size:13px;display:flex;align-items:center;gap:7px}.done input{width:auto}.hidden{display:none!important}.count{font-size:13px;color:#53616e}.sample pre{background:#f2f4f7;color:#212832}.links{font-size:13px}.back{float:right;font-size:13px}.priority{display:grid;grid-template-columns:1fr 1fr;gap:6px}.priority a{padding:4px 0;font-size:14px}@media(min-width:650px){.index-list{grid-template-columns:1fr 1fr;column-gap:20px}.priority{grid-template-columns:1fr 1fr 1fr}pre{font-size:14px}}@media(prefers-color-scheme:dark){body,.top{background:#151b23;color:#e5e7eb}.intro,.problem,.index{background:#1e2732;border-color:#3b4654}.tip,.sample pre{background:#293543;color:#e5e7eb}.small,.tag,.index-list small,.count{color:#a8b8c9}a{color:#8cc6ff}input,select,button{background:#263241;color:#e5e7eb;border-color:#526273}.index-list a{border-color:#364252}}@media print{.top,button,.done,.back{display:none}.problem{break-inside:avoid;box-shadow:none}pre{white-space:pre-wrap;color:black;background:#eee}}
+/* Responsive code display: visual line wrapping only; source remains unchanged. */
+html,body{max-width:100%;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+main{width:100%;min-width:0}
+.problem,.index,.sample,.code-head,.top{min-width:0;max-width:100%}
+pre,pre code{white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;tab-size:2}
+pre{width:100%;max-width:100%;min-width:0;overflow:visible;font-size:13px;line-height:1.55}
+pre code{font-size:inherit;line-height:inherit}
+h2,.tag,.links,.index-list a{overflow-wrap:anywhere}
+@media(max-width:480px){main{padding:6px 8px 35px}.problem,.index{padding:10px;margin:9px 0}.top{gap:5px;padding:4px 0}.top input{font-size:16px;padding:9px 7px}.top select{width:89px;padding:9px 5px;font-size:16px}.index-list{grid-template-columns:minmax(0,1fr)}pre{padding:9px 7px;font-size:12px;line-height:1.6}h2{font-size:19px}.code-head button{font-size:14px;white-space:nowrap}.problem{scroll-margin-top:65px}}
+@media print{pre{white-space:pre-wrap;overflow-wrap:anywhere}}
+</style></head><body><main id="top"><div class="top"><input aria-label="搜尋題目" id="search" placeholder="搜尋題號 / 題名 / 題意"/></div><noscript>搜尋需要 JavaScript，請使用 Safari 開啟 GitHub Pages 網址，而非檔案預覽。</noscript><div class="count" id="count">49 題</div><section class="index" id="index"><h2>完整題目索引</h2><div class="index-list"><a class="entry" data-id="10041" href="#p10041"><b>01. UVa 10041｜Vito's Family</b><small>CPE10406</small></a><a class="entry" data-id="10055" href="#p10055"><b>02. UVa 10055｜Hashmat the Brave Warrior</b><small>CPE10407</small></a><a class="entry" data-id="10035" href="#p10035"><b>03. UVa 10035｜Primary Arithmetic</b><small>CPE10404</small></a><a class="entry" data-id="100" href="#p100"><b>04. UVa 100｜The 3n + 1 Problem</b><small>CPE10400</small></a><a class="entry" data-id="10929" href="#p10929"><b>05. UVa 10929｜You Can Say 11</b><small>CPE10460</small></a><a class="entry" data-id="10101" href="#p10101"><b>06. UVa 10101｜Bangla Numbers</b><small>CPE10414</small></a><a class="entry" data-id="10420" href="#p10420"><b>07. UVa 10420｜List of Conquests</b><small>CPE21924</small></a><a class="entry" data-id="10008" href="#p10008"><b>08. UVa 10008｜What's Cryptanalysis?</b><small>CPE10402</small></a><a class="entry" data-id="10222" href="#p10222"><b>09. UVa 10222｜Decode the Mad Man</b><small>CPE10425</small></a><a class="entry" data-id="11332" href="#p11332"><b>10. UVa 11332｜Summing Digits</b><small>CPE10473</small></a><a class="entry" data-id="10252" href="#p10252"><b>11. UVa 10252｜Common Permutation</b><small>CPE10567</small></a><a class="entry" data-id="490" href="#p490"><b>12. UVa 490｜Rotating Sentences</b><small>CPE21914</small></a><a class="entry" data-id="272" href="#p272"><b>13. UVa 272｜TeX Quotes</b><small>CPE22131</small></a><a class="entry" data-id="12019" href="#p12019"><b>14. UVa 12019｜Doom's Day Algorithm</b><small>CPE22801</small></a><a class="entry" data-id="10038" href="#p10038"><b>15. UVa 10038｜Jolly Jumpers</b><small>CPE10405</small></a><a class="entry" data-id="10056" href="#p10056"><b>16. UVa 10056｜What Is the Probability!!</b><small>CPE10408</small></a><a class="entry" data-id="10170" href="#p10170"><b>17. UVa 10170｜The Hotel with Infinite Rooms</b><small>CPE10417</small></a><a class="entry" data-id="10268" href="#p10268"><b>18. UVa 10268｜498-bis</b><small>CPE10431</small></a><a class="entry" data-id="10783" href="#p10783"><b>19. UVa 10783｜Odd Sum</b><small>CPE10453</small></a><a class="entry" data-id="10812" href="#p10812"><b>20. UVa 10812｜Beat the Spread!</b><small>CPE10454</small></a><a class="entry" data-id="11349" href="#p11349"><b>21. UVa 11349｜Symmetric Matrix</b><small>CPE10478</small></a><a class="entry" data-id="11461" href="#p11461"><b>22. UVa 11461｜Square Numbers</b><small>CPE10480</small></a><a class="entry" data-id="11063" href="#p11063"><b>23. UVa 11063｜B2-Sequence</b><small>CPE23621</small></a><a class="entry" data-id="10071" href="#p10071"><b>24. UVa 10071｜Back to High School Physics</b><small>CPE10411</small></a><a class="entry" data-id="10093" href="#p10093"><b>25. UVa 10093｜An Easy Problem!</b><small>CPE10413</small></a><a class="entry" data-id="948" href="#p948"><b>26. UVa 948｜Fibonaccimal Base</b><small>CPE10401</small></a><a class="entry" data-id="10019" href="#p10019"><b>27. UVa 10019｜Funny Encryption Method</b><small>CPE10403</small></a><a class="entry" data-id="10931" href="#p10931"><b>28. UVa 10931｜Parity</b><small>CPE10461</small></a><a class="entry" data-id="11005" href="#p11005"><b>29. UVa 11005｜Cheapest Base</b><small>CPE10466</small></a><a class="entry" data-id="10050" href="#p10050"><b>30. UVa 10050｜Hartals</b><small>CPE10517</small></a><a class="entry" data-id="10193" href="#p10193"><b>31. UVa 10193｜All You Need Is Love!</b><small>CPE10421</small></a><a class="entry" data-id="10190" href="#p10190"><b>32. UVa 10190｜Divide, But Not Quite Conquer!</b><small>CPE10419</small></a><a class="entry" data-id="10235" href="#p10235"><b>33. UVa 10235｜Simply Emirp</b><small>CPE10428</small></a><a class="entry" data-id="10922" href="#p10922"><b>34. UVa 10922｜2 the 9s</b><small>CPE10458</small></a><a class="entry" data-id="11417" href="#p11417"><b>35. UVa 11417｜GCD</b><small>CPE11076</small></a><a class="entry" data-id="10908" href="#p10908"><b>36. UVa 10908｜Largest Square</b><small>CPE10456</small></a><a class="entry" data-id="10221" href="#p10221"><b>37. UVa 10221｜Satellites</b><small>CPE10424</small></a><a class="entry" data-id="10642" href="#p10642"><b>38. UVa 10642｜Can You Solve It?</b><small>CPE10447</small></a><a class="entry" data-id="10242" href="#p10242"><b>39. UVa 10242｜Fourth Point!!</b><small>CPE10566</small></a><a class="entry" data-id="10057" href="#p10057"><b>40. UVa 10057｜A Mid-Summer Night's Dream</b><small>CPE10409</small></a><a class="entry" data-id="10062" href="#p10062"><b>41. UVa 10062｜Tell Me the Frequencies!</b><small>CPE10410</small></a><a class="entry" data-id="299" href="#p299"><b>42. UVa 299｜Train Swapping</b><small>CPE22811</small></a><a class="entry" data-id="10226" href="#p10226"><b>43. UVa 10226｜Hardwood Species</b><small>CPE10426</small></a><a class="entry" data-id="10189" href="#p10189"><b>44. UVa 10189｜Minesweeper</b><small>CPE10418</small></a><a class="entry" data-id="10409" href="#p10409"><b>45. UVa 10409｜Die Game</b><small>CPE11019</small></a><a class="entry" data-id="10415" href="#p10415"><b>46. UVa 10415｜Eb Alto Saxophone Player</b><small>CPE11020</small></a><a class="entry" data-id="118" href="#p118"><b>47. UVa 118｜Mutant Flatworld Explorers</b><small>CPE23641</small></a><a class="entry" data-id="11150" href="#p11150"><b>48. UVa 11150｜Cola</b><small>CPE11067</small></a><a class="entry" data-id="11321" href="#p11321"><b>49. UVa 11321｜Sort! Sort!! and Sort!!!</b><small>CPE11069</small></a></div></section><article class="problem" data-id="10041" id="p10041"><a class="back" href="#top">回索引 ↑</a><div class="tag">第 01 題 · CPE10406</div><h2>UVa 10041 — Vito's Family</h2><div class="links"><a href="https://onlinejudge.org/external/100/10041.pdf" rel="noopener" target="_blank">英文原題</a>　·　<a href="https://vjudge.net/problem/UVA-10041" rel="noopener" target="_blank">VJudge 練習</a></div><p><b>題意：</b>輸入親戚門牌，求住在某處到所有親戚的最小距離總和。</p><p class="tip"><b>記憶口訣：</b>排序後取中位數，再加總絕對距離。</p><div class="code-head"><h3>純 C 解答</h3><button onclick="copyCode(this)" type="button">複製程式</button></div><pre class="solution"><code>#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+int main(void) {
+    int t,n,a[500],i,j,x,sum;
+    scanf("%d", &amp;t);
+    while(t--) {
+        scanf("%d", &amp;n);
+        for(i=0;i&lt;n;i++) scanf("%d", &amp;a[i]);
+        for(i=0;i&lt;n;i++)
+            for(j=i+1;j&lt;n;j++)
+                if(a[i]&gt;a[j]) {
+                    x=a[i]; a[i]=a[j]; a[j]=x;
+                }
+        sum=0;
+        for(i=0;i&lt;n;i++) sum+=abs(a[i]-a[n/2]);
+        printf("%d\n",sum);
+    }
+    return 0;
+}</code></pre><details class="sample"><summary>展開自訂測資與預期輸出</summary><div class="small">輸入</div><pre>2
+2 2 4
+3 2 4 6</pre><div class="small">輸出</div><pre>2
+4</pre></details><div class="small">本機編譯及教材測資通過；尚未經正式評判 AC。</div><label class="done"><input data-check="10041" type="checkbox"/> 已能獨立默寫</label></article><article class="problem" data-id="10055" id="p10055"><a class="back" href="#top">回索引 ↑</a><div class="tag">第 02 題 · CPE10407</div><h2>UVa 10055 — Hashmat the Brave Warrior</h2><div class="links"><a href="https://onlinejudge.org/external/100/10055.pdf" rel="noopener" target="_blank">英文原題</a>　·　<a href="https://vjudge.net/problem/UVA-10055" rel="noopener" target="_blank">VJudge 練習</a></div><p><b>題意：</b>每列兩個軍隊人數，輸出差的絕對值，讀到 EOF。</p><p class="tip"><b>記憶口訣：</b>大減小；數字可能超過 int。</p><div class="code-head"><h3>純 C 解答</h3><button onclick="copyCode(this)" type="button">複製程式</button></div><pre class="solution"><code>#include &lt;stdio.h&gt;
+int main(void) {
+    long long a,b;
+    while(scanf("%lld%lld", &amp;a,&amp;b)==2) {
+        if(a&gt;b) printf("%lld\n",a-b);
+        else printf("%lld\n",b-a);
+    }
+    return 0;
+}</code></pre><details class="sample"><summary>展開自訂測資與預期輸出</summary><div class="small">輸入</div><pre>10 12
+4294967295 0</pre><div class="small">輸出</div><pre>2
+4294967295</pre></details><div class="small">本機編譯及教材測資通過；尚未經正式評判 AC。</div><label class="done"><input data-check="10055" type="checkbox"/> 已能獨立默寫</label></article><article class="problem" data-id="10035" id="p10035"><a class="back" href="#top">回索引 ↑</a><div class="tag">第 03 題 · CPE10404</div><h2>UVa 10035 — Primary Arithmetic</h2><div class="links"><a href="https://onlinejudge.org/external/100/10035.pdf" rel="noopener" target="_blank">英文原題</a>　·　<a href="https://vjudge.net/problem/UVA-10035" rel="noopener" target="_blank">VJudge 練習</a></div><p><b>題意：</b>計算兩個非負整數相加時進位幾次，兩數皆為 0 結束。</p><p class="tip"><b>記憶口訣：</b>逐位取 %10，相加含前次進位，再 /10。</p><div class="code-head"><h3>純 C 解答</h3><button onclick="copyCode(this)" type="button">複製程式</button></div><pre class="solution"><code>#include &lt;stdio.h&gt;
+int main(void) {
+    long long a,b;
+    int c,n;
+    while(scanf("%lld%lld", &amp;a,&amp;b)==2 &amp;&amp; (a||b)) {
+        c=n=0;
+        while(a||b) {
+            c=(a%10+b%10+c)/10;
+            n+=c;
+            a/=10; b/=10;
+        }
+        if(n==0) puts("No carry operation.");
+        else if(n==1) puts("1 carry operation.");
+        else printf("%d carry operations.\n",n);
+    }
+    return 0;
+}</code></pre><details class="sample"><summary>展開自訂測資與預期輸出</summary><div class="small">輸入</div><pre>123 456
+555 555
+123 594
+0 0</pre><div class="small">輸出</div><pre>No carry operation.
+3 carry operations.
+1 carry operation.</pre></details><div class="small">本機編譯及教材測資通過；尚未經正式評判 AC。</div><label class="done"><input data-check="10035" type="checkbox"/> 已能獨立默寫</label></article><article class="problem" data-id="100" id="p100"><a class="back" href="#top">回索引 ↑</a><div class="tag">第 04 題 · CPE10400</div><h2>UVa 100 — The 3n + 1 Problem</h2><div class="links"><a href="https://onlinejudge.org/external/1/100.pdf" rel="noopener" target="_blank">英文原題</a>　·　<a href="https://vjudge.net/problem/UVA-100" rel="noopener" target="_blank">VJudge 練習</a></div><p><b>題意：</b>輸入兩個整數，求閉區間內最長的 3n+1 序列長度，輸出原始輸入順序。</p><p class="tip"><b>記憶口訣：</b>奇數乘 3 加 1，偶數除 2，初始長度 1。</p><div class="code-head"><h3>純 C 解答</h3><button onclick="copyCode(this)" type="button">複製程式</button></div><pre class="solution"><code>#include &lt;stdio.h&gt;
+int main(void) {
+    int a,b,l,r,i,c,m;
+    long long n;
+    while(scanf("%d%d", &amp;a,&amp;b)==2) {
+        l=a; r=b;
+        if(a&gt;b) { l=b; r=a; }
+        m=0;
+        for(i=l;i&lt;=r;i++) {
+            n=i; c=1;
+            while(n!=1) {
+                if(n%2) n=3*n+1;
+                else n/=2;
+                c++;
+            }
+            if(c&gt;m) m=c;
+        }
+        printf("%d %d %d\n",a,b,m);
+    }
+    return 0;
+}</code></pre><details class="sample"><summary>展開自訂測資與預期輸出</summary><div class="small">輸入</div><pre>1 10
+100 200
+201 210
+1000 900</pre><div class="small">輸出</div><pre>1 10 20
+100 200 125
+201 210 89
+1000 900 174</pre></details><div class="small">本機編譯及教材測資通過；尚未經正式評判 AC。</div><label class="done"><input data-check="100" type="checkbox"/> 已能獨立默寫</label></article><article class="problem" data-id="10929" id="p10929"><a class="back" href="#top">回索引 ↑</a><div class="tag">第 05 題 · CPE10460</div><h2>UVa 10929 — You Can Say 11</h2><div class="links"><a href="https://onlinejudge.org/external/109/10929.pdf" rel="noopener" target="_blank">英文原題</a>　·　<a href="https://vjudge.net/problem/UVA-10929" rel="noopener" target="_blank">VJudge 練習</a></div><p><b>題意：</b>輸入可能很長的十進位整數，判斷是否為 11 的倍數；0 結束。</p><p class="tip"><b>記憶口訣：</b>用字串逐位算餘數，避免大數溢位。</p><div class="code-head"><h3>純 C 解答</h3><button onclick="copyCode(this)" type="button">複製程式</button></div><pre class="solution"><code>#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+int main(void) {
+    char s[1010];
+    int i,r;
+    while(scanf("%1009s",s)==1 &amp;&amp; strcmp(s,"0")) {
+        r=0;
+        for(i=0;s[i];i++) r=(r*10+s[i]-'0')%11;
+        if(r==0) printf("%s is a multiple of 11.\n",s);
+        else printf("%s is not a multiple of 11.\n",s);
+    }
+    return 0;
+}</code></pre><details class="sample"><summary>展開自訂測資與預期輸出</summary><div class="small">輸入</div><pre>121
+123
+0</pre><div class="small">輸出</div><pre>121 is a multiple of 11.
+123 is not a multiple of 11.</pre></details><div class="small">本機編譯及教材測資通過；尚未經正式評判 AC。</div><label class="done"><input data-check="10929" type="checkbox"/> 已能獨立默寫</label></article><article class="problem" data-id="10101" id="p10101"><a class="back" href="#top">回索引 ↑</a><div class="tag">第 06 題 · CPE10414</div><h2>UVa 10101 — Bangla Numbers</h2><div class="links"><a href="https://onlinejudge.org/external/101/10101.pdf" rel="noopener" target="_blank">英文原題</a>　·　<a href="https://vjudge.net/problem/UVA-10101" rel="noopener" target="_blank">VJudge 練習</a></div><p><b>題意：</b>將整數以孟加拉數字單位 kuti、lakh、hajar、shata 輸出，包含案例序號。</p><p class="tip"><b>記憶口訣：</b>每 10000000 一組；高位先印，跨組必印 kuti。</p><div class="code-head"><h3>純 C 解答</h3><button onclick="copyCode(this)" type="button">複製程式</button></div><pre class="solution"><code>#include &lt;stdio.h&gt;
+void print(long long n) {
+    if(n&gt;=10000000) {
+        print(n/10000000);
+        printf(" kuti"); n%=10000000;
+    }
+    if(n&gt;=100000) {
+        printf(" %lld lakh",n/100000); n%=100000;
+    }
+    if(n&gt;=1000) {
+        printf(" %lld hajar",n/1000); n%=1000;
+    }
+    if(n&gt;=100) {
+        printf(" %lld shata",n/100); n%=100;
+    }
+    if(n) printf(" %lld",n);
+}
+int main(void) {
+    long long n;
+    int k=0;
+    while(scanf("%lld", &amp;n)==1) {
+        printf("%4d.",++k);
+        if(n==0) printf(" 0");
+        else print(n);
+        puts("");
+    }
+    return 0;
+}</code></pre><details class="sample"><summary>展開自訂測資與預期輸出</summary><div class="small">輸入</div><pre>0
+100000000000000
+12345678</pre><div class="small">輸出</div><pre>   1. 0
+   2. 1 kuti kuti
+   3. 1 kuti 23 lakh 45 hajar 6 shata 78</pre></details><div class="small">本機編譯及教材測資通過；尚未經正式評判 AC。</div><label class="done"><input data-check="10101" type="checkbox"/> 已能獨立默寫</label></article><article class="problem" data-id="10420" id="p10420"><a class="back" href="#top">回索引 ↑</a><div class="tag">第 07 題 · CPE21924</div><h2>UVa 10420 — List of Conquests</h2><div class="links"><a href="https://onlinejudge.org/external/104/10420.pdf" rel="noopener" target="_blank">英文原題</a>　·　<a href="https://vjudge.net/problem/UVA-10420" rel="noopener" target="_blank">VJudge 練習</a></div><p><b>題意：</b>每列第一個單字為國家，後面為姓名；依國名字母順序輸出各國人數。</p><p class="tip"><b>記憶口訣：</b>只讀第一個單字，排序後計數相同國名。</p><div class="code-head"><h3>純 C 解答</h3><button onclick="copyCode(this)" type="button">複製程式</button></div><pre class="solution"><code>#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+#include &lt;stdlib.h&gt;
+char a[2005][80];
+int main(void) {
+    int n,i,j;
+    char s[1000],tmp[80];
+    scanf("%d", &amp;n);
+    for(i=0;i&lt;n;i++) {
+        scanf("%79s",a[i]);
+        fgets(s,sizeof(s),stdin);
+    }
+    for(i=0;i&lt;n;i++) for(j=i+1;j&lt;n;j++)
+        if(strcmp(a[i],a[j])&gt;0) {
+            strcpy(tmp,a[i]); strcpy(a[i],a[j]); strcpy(a[j],tmp);
+        }
+    for(i=0;i&lt;n;i=j) {
+        j=i+1;
+        while(j&lt;n &amp;&amp; strcmp(a[i],a[j])==0) j++;
+        printf("%s %d\n",a[i],j-i);
+    }
+    return 0;
+}</code></pre><details class="sample"><summary>展開自訂測資與預期輸出</summary><div class="small">輸入</div><pre>3
+Spain A
+France B
+Spain C</pre><div class="small">輸出</div><pre>France 1
+Spain 2</pre></details><div class="small">本機編譯及教材測資通過；尚未經正式評判 AC。</div><label class="done"><input data-check="10420" type="checkbox"/> 已能獨立默寫</label></article><article class="problem" data-id="10008" id="p10008"><a class="back" href="#top">回索引 ↑</a><div class="tag">第 08 題 · CPE10402</div><h2>UVa 10008 — What's Cryptanalysis?</h2><div class="links"><a href="https://onlinejudge.org/external/100/10008.pdf" rel="noopener" target="_blank">英文原題</a>　·　<a href="https://vjudge.net/problem/UVA-10008" rel="noopener" target="_blank">VJudge 練習</a></div><p><b>題意：</b>讀入指定行數的文章，統計英文字母（不分大小寫），按次數由大到小、同次數字母由小到大輸出。</p><p class="tip"><b>記憶口訣：</b>26 格計數；每次找最大值，印完設 0。</p><div class="code-head"><h3>純 C 解答</h3><button onclick="copyCode(this)" type="button">複製程式</button></div><pre class="solution"><code>#include &lt;stdio.h&gt;
+#include &lt;ctype.h&gt;
+int main(void) {
+    int n,c,i,k,a[26]={0};
+    scanf("%d", &amp;n); getchar();
+    while(n &amp;&amp; (c=getchar())!=EOF) {
+        if(c=='\n') n--;
+        c=toupper(c);
+        if(c&gt;='A' &amp;&amp; c&lt;='Z') a[c-'A']++;
+    }
+    while(1) {
+        k=0;
+        for(i=1;i&lt;26;i++) if(a[i]&gt;a[k]) k=i;
+        if(a[k]==0) break;
+        printf("%c %d\n",'A'+k,a[k]);
+        a[k]=0;
+    }
+    return 0;
+}</code></pre><details class="sample"><summary>展開自訂測資與預期輸出</summary><div class="small">輸入</div><pre>2
+AaBb!
+aC</pre><div class="small">輸出</div><pre>A 3
+B 2
+C 1</pre></details><div class="small">本機編譯及教材測資通過；尚未經正式評判 AC。</div><label class="done"><input data-check="10008" type="checkbox"/> 已能獨立默寫</label></article><article class="problem" data-id="10222" id="p10222"><a class="back" href="#top">回索引 ↑</a><div class="tag">第 09 題 · CPE10425</div><h2>UVa 10222 — Decode the Mad Man</h2><div class="links"><a href="https://onlinejudge.org/external/102/10222.pdf" rel="noopener" target="_blank">英文原題</a>　·　<a href="https://vjudge.net/problem/UVA-10222" rel="noopener" target="_blank">VJudge 練習</a></div><p><b>題意：</b>每個密文字元還原成鍵盤上往左兩格的字元；空白、換行原樣保留。</p><p class="tip"><b>記憶口訣：</b>背鍵盤字串；找到位置後印 i-2。</p><div class="code-head"><h3>純 C 解答</h3><button onclick="copyCode(this)" type="button">複製程式</button></div><pre class="solution"><code>#include &lt;stdio.h&gt;
+#include &lt;ctype.h&gt;
+int main(void) {
+    char s[]="`1234567890-=qwertyuiop[]\\asdfghjkl;'zxcvbnm,./";
+    int c,i;
+    while((c=getchar())!=EOF) {
+        c=tolower(c);
+        for(i=2;s[i] &amp;&amp; s[i]!=c;i++);
+        if(s[i]) putchar(s[i-2]);
+        else putchar(c);
+    }
+    return 0;
+}</code></pre><details class="sample"><summary>展開自訂測資與預期輸出</summary><div class="small">輸入</div><pre>k[r dyt I[o</pre><div class="small">輸出</div><pre>how are you</pre></details><div class="small">本機編譯及教材測資通過；尚未經正式評判 AC。</div><label class="done"><input data-check="10222" type="checkbox"/> 已能獨立默寫</label></article><article class="problem" data-id="11332" id="p11332"><a class="back" href="#top">回索引 ↑</a><div class="tag">第 10 題 · CPE10473</div><h2>UVa 11332 — Summing Digits</h2><div class="links"><a href="https://onlinejudge.org/external/113/11332.pdf" rel="noopener" target="_blank">英文原題</a>　·　<a href="https://vjudge.net/problem/UVA-11332" rel="noopener" target="_blank">VJudge 練習</a></div><p><b>題意：</b>反覆把一個正整數的各位數加總，直到剩下一位數；0 結束。</p><p class="tip"><b>記憶口訣：</b>外層 n&gt;=10，內層取餘數與除法。</p><div class="code-head"><h3>純 C 解答</h3><button onclick="copyCode(this)" type="button">複製程式</button></div><pre class="solution"><code>#include &lt;stdio.h&gt;
+int main(void) {
+    int n,s;
+    while(scanf("%d", &amp;n)==1 &amp;&amp; n) {
+        while(n&gt;=10) {
+            s=0;
+            while(n) { s+=n%10; n/=10; }
+            n=s;
+        }
+        printf("%d\n",n);
+    }
+    return 0;
+}</code></pre><details class="sample"><summary>展開自訂測資與預期輸出</summary><div class="small">輸入</div><pre>12345
+999
+0</pre><div class="small">輸出</div><pre>6
+9</pre></details><div class="small">本機編譯及教材測資通過；尚未經正式評判 AC。</div><label class="done"><input data-check="11332" type="checkbox"/> 已能獨立默寫</label></article><article class="problem" data-id="10252" id="p10252"><a class="back" href="#top">回索引 ↑</a><div class="tag">第 11 題 · CPE10567</div><h2>UVa 10252 — Common Permutation</h2><div class="links"><a href="https://onlinejudge.org/external/102/10252.pdf" rel="noopener" target="_blank">英文原題</a>　·　<a href="https://vjudge.net/problem/UVA-10252" rel="noopener" target="_blank">VJudge 練習</a></div><p><b>題意：</b>每兩行小寫字母字串，輸出兩者共同字元能組成的最長字串，按字母排序。</p><p class="tip"><b>記憶口訣：</b>兩組 26 格計數，各字母取較小次數。</p><div class="code-head"><h3>純 C 解答</h3><button onclick="copyCode(this)" type="button">複製程式</button></div><pre class="solution"><code>#include &lt;stdio.h&gt;
+int main(void) {
+    char s[1010],t[1010];
+    int i,j,a[26],b[26];
+    while(fgets(s,sizeof(s),stdin) &amp;&amp; fgets(t,sizeof(t),stdin)) {
+        for(i=0;i&lt;26;i++) a[i]=b[i]=0;
+        for(i=0;s[i];i++)
+            if(s[i]&gt;='a' &amp;&amp; s[i]&lt;='z') a[s[i]-'a']++;
+        for(i=0;t[i];i++)
+            if(t[i]&gt;='a' &amp;&amp; t[i]&lt;='z') b[t[i]-'a']++;
+        for(i=0;i&lt;26;i++)
+            for(j=0;j&lt;a[i] &amp;&amp; j&lt;b[i];j++) putchar('a'+i);
+        puts("");
+    }
+    return 0;
+}</code></pre><details class="sample"><summary>展開自訂測資與預期輸出</summary><div class="small">輸入</div><pre>pretty
+women
+walking
+down
+
+a</pre><div class="small">輸出</div><pre>e
+nw</pre></details><div class="small">本機編譯及教材測資通過；尚未經正式評判 AC。</div><label class="done"><input data-check="10252" type="checkbox"/> 已能獨立默寫</label></article><article class="problem" data-id="490" id="p490"><a class="back" href="#top">回索引 ↑</a><div class="tag">第 12 題 · CPE21914</div><h2>UVa 490 — Rotating Sentences</h2><div class="links"><a href="https://onlinejudge.org/external/4/490.pdf" rel="noopener" target="_blank">英文原題</a>　·　<a href="https://vjudge.net/problem/UVA-490" rel="noopener" target="_blank">VJudge 練習</a></div><p><b>題意：</b>將多行文字順時針旋轉 90 度；短行以空白補齊。</p><p class="tip"><b>記憶口訣：</b>先記每行長度；外層跑欄，內層從最後一列往上印。</p><div class="code-head"><h3>純 C 解答</h3><button onclick="copyCode(this)" type="button">複製程式</button></div><pre class="solution"><code>#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+int main(void) {
+    char s[105][105];
+    int n=0,m=0,l[105],i,j;
+    while(fgets(s[n],sizeof(s[n]),stdin)) {
+        l[n]=strcspn(s[n],"\r\n");
+        if(l[n]&gt;m) m=l[n];
+        n++;
+    }
+    for(j=0;j&lt;m;j++) {
+        for(i=n-1;i&gt;=0;i--) {
+            if(j&lt;l[i]) putchar(s[i][j]);
+            else putchar(' ');
+        }
+        puts("");
+    }
+    return 0;
+}</code></pre><details class="sample"><summary>展開自訂測資與預期輸出</summary><div class="small">輸入</div><pre>AB
+C</pre><div class="small">輸出</div><pre>CA
+ B</pre></details><div class="small">本機編譯及教材測資通過；尚未經正式評判 AC。</div><label class="done"><input data-check="490" type="checkbox"/> 已能獨立默寫</label></article><article class="problem" data-id="272" id="p272"><a class="back" href="#top">回索引 ↑</a><div class="tag">第 13 題 · CPE22131</div><h2>UVa 272 — TeX Quotes</h2><div class="links"><a href="https://onlinejudge.org/external/2/272.pdf" rel="noopener" target="_blank">英文原題</a>　·　<a href="https://vjudge.net/problem/UVA-272" rel="noopener" target="_blank">VJudge 練習</a></div><p><b>題意：</b>把文章中的雙引號交替換成 TeX 的開引號與閉引號。</p><p class="tip"><b>記憶口訣：</b>遇到雙引號切換 0/1；其他字元原印。</p><div class="code-head"><h3>純 C 解答</h3><button onclick="copyCode(this)" type="button">複製程式</button></div><pre class="solution"><code>#include &lt;stdio.h&gt;
+int main(void) {
+    int c,f=0;
+    while((c=getchar())!=EOF) {
+        if(c=='"') {
+            if(f==0) printf("``");
+            else printf("''");
+            f=1-f;
+        } else putchar(c);
+    }
+    return 0;
+}</code></pre><details class="sample"><summary>展開自訂測資與預期輸出</summary><div class="small">輸入</div><pre>"hello"
+"a
+ b"</pre><div class="small">輸出</div><pre>``hello''
+``a
+ b''</pre></details><div class="small">本機編譯及教材測資通過；尚未經正式評判 AC。</div><label class="done"><input data-check="272" type="checkbox"/> 已能獨立默寫</label></article><article class="problem" data-id="12019" id="p12019"><a class="back" href="#top">回索引 ↑</a><div class="tag">第 14 題 · CPE22801</div><h2>UVa 12019 — Doom's Day Algorithm</h2><div class="links"><a href="https://onlinejudge.org/external/120/12019.pdf" rel="noopener" target="_blank">英文原題</a>　·　<a href="https://vjudge.net/problem/UVA-12019" rel="noopener" target="_blank">VJudge 練習</a></div><p><b>題意：</b>給定 2011 年的月、日，求星期幾。</p><p class="tip"><b>記憶口訣：</b>2011/1/1 是星期六；前面月份天數加日期。</p><div class="code-head"><h3>純 C 解答</h3><button onclick="copyCode(this)" type="button">複製程式</button></div><pre class="solution"><code>#include &lt;stdio.h&gt;
+int main(void) {
+    int t,m,d,i;
+    int a[]={31,28,31,30,31,30,31,31,30,31,30,31};
+    char w[][10]={"Friday","Saturday","Sunday","Monday",
+                  "Tuesday","Wednesday","Thursday"};
+    scanf("%d", &amp;t);
+    while(t--) {
+        scanf("%d%d", &amp;m,&amp;d);
+        for(i=0;i&lt;m-1;i++) d+=a[i];
+        puts(w[d%7]);
+    }
+    return 0;
+}</code></pre><details class="sample"><summary>展開自訂測資與預期輸出</summary><div class="small">輸入</div><pre>3
+1 1
+2 1
+12 31</pre><div class="small">輸出</div><pre>Saturday
+Tuesday
+Saturday</pre></details><div class="small">本機編譯及教材測資通過；尚未經正式評判 AC。</div><label class="done"><input data-check="12019" type="checkbox"/> 已能獨立默寫</label></article><article class="problem" data-id="10038" id="p10038"><a class="back" href="#top">回索引 ↑</a><div class="tag">第 15 題 · CPE10405</div><h2>UVa 10038 — Jolly Jumpers</h2><div class="links"><a href="https://onlinejudge.org/external/100/10038.pdf" rel="noopener" target="_blank">英文原題</a>　·　<a href="https://vjudge.net/problem/UVA-10038" rel="noopener" target="_blank">VJudge 練習</a></div><p><b>題意：</b>判斷相鄰數字的絕對差是否恰好涵蓋 1 到 n-1。</p><p class="tip"><b>記憶口訣：</b>差值在範圍內且不重複；n=1 自動成立。</p><div class="code-head"><h3>純 C 解答</h3><button onclick="copyCode(this)" type="button">複製程式</button></div><pre class="solution"><code>#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+int main(void) {
+    int n,i,ok,v[3005];
+    long long a,b,d;
+    while(scanf("%d", &amp;n)==1) {
+        for(i=0;i&lt;n;i++) v[i]=0;
+        ok=1;
+        scanf("%lld", &amp;a);
+        for(i=1;i&lt;n;i++) {
+            scanf("%lld", &amp;b);
+            d=a-b; if(d&lt;0) d=-d;
+            if(d&lt;1 || d&gt;=n || v[d]) ok=0;
+            else v[d]=1;
+            a=b;
+        }
+        puts(ok?"Jolly":"Not jolly");
+    }
+    return 0;
+}</code></pre><details class="sample"><summary>展開自訂測資與預期輸出</summary><div class="small">輸入</div><pre>4 1 4 2 3
+5 1 4 2 -1 6
+1 9</pre><div class="small">輸出</div><pre>Jolly
+Not jolly
+Jolly</pre></details><div class="small">本機編譯及教材測資通過；尚未經正式評判 AC。</div><label class="done"><input data-check="10038" type="checkbox"/> 已能獨立默寫</label></article><article class="problem" data-id="10056" id="p10056"><a class="back" href="#top">回索引 ↑</a><div class="tag">第 16 題 · CPE10408</div><h2>UVa 10056 — What Is the Probability!!</h2><div class="links"><a href="https://onlinejudge.org/external/100/10056.pdf" rel="noopener" target="_blank">英文原題</a>　·　<a href="https://vjudge.net/problem/UVA-10056" rel="noopener" target="_blank">VJudge 練習</a></div><p><b>題意：</b>n 人依序輪流嘗試，每次成功率 p，求第 i 人成為第一位成功者的機率。</p><p class="tip"><b>記憶口訣：</b>首輪 p×(1-p)^(i-1)，除以 1-(1-p)^n；p=0 特判。</p><div class="code-head"><h3>純 C 解答</h3><button onclick="copyCode(this)" type="button">複製程式</button></div><pre class="solution"><code>#include &lt;stdio.h&gt;
+#include &lt;math.h&gt;
+int main(void) {
+    int t,n,i;
+    double p,r;
+    scanf("%d", &amp;t);
+    while(t--) {
+        scanf("%d%lf%d", &amp;n,&amp;p,&amp;i);
+        if(p==0) r=0;
+        else r=p*pow(1-p,i-1)/(1-pow(1-p,n));
+        printf("%.4f\n",r);
+    }
+    return 0;
+}</code></pre><details class="sample"><summary>展開自訂測資與預期輸出</summary><div class="small">輸入</div><pre>3
+2 0.5 1
+2 0.5 2
+3 0 2</pre><div class="small">輸出</div><pre>0.6667
+0.3333
+0.0000</pre></details><div class="small">本機編譯及教材測資通過；尚未經正式評判 AC。</div><label class="done"><input data-check="10056" type="checkbox"/> 已能獨立默寫</label></article><article class="problem" data-id="10170" id="p10170"><a class="back" href="#top">回索引 ↑</a><div class="tag">第 17 題 · CPE10417</div><h2>UVa 10170 — The Hotel with Infinite Rooms</h2><div class="links"><a href="https://onlinejudge.org/external/101/10170.pdf" rel="noopener" target="_blank">英文原題</a>　·　<a href="https://vjudge.net/problem/UVA-10170" rel="noopener" target="_blank">VJudge 練習</a></div><p><b>題意：</b>從人數 s 的團體開始入住，人數 s 的團體住 s 天（每個團體人數與停留天數逐次加 1），求第 d 天入住的團體人數。</p><p class="tip"><b>記憶口訣：</b>前 k 組總天數 k*(2*s+k-1)/2；二分找第一個總天數至少為 d 的 k。</p><div class="code-head"><h3>純 C 解答</h3><button onclick="copyCode(this)" type="button">複製程式</button></div><pre class="solution"><code>#include &lt;stdio.h&gt;
+int main(void) {
+    long long s,d,l,r,k;
+    while(scanf("%lld%lld", &amp;s,&amp;d)==2) {
+        l=1; r=50000000;
+        while(l&lt;r) {
+            k=(l+r)/2;
+            if(k*(2*s+k-1)/2&gt;=d) r=k;
+            else l=k+1;
+        }
+        printf("%lld\n",s+l-1);
+    }
+    return 0;
+}</code></pre><details class="sample"><summary>展開自訂測資與預期輸出</summary><div class="small">輸入</div><pre>3 3
+3 4
+3 8</pre><div class="small">輸出</div><pre>3
+4
+5</pre></details><div class="small">本機編譯及教材測資通過；尚未經正式評判 AC。</div><label class="done"><input data-check="10170" type="checkbox"/> 已能獨立默寫</label></article><article class="problem" data-id="10268" id="p10268"><a class="back" href="#top">回索引 ↑</a><div class="tag">第 18 題 · CPE10431</div><h2>UVa 10268 — 498-bis</h2><div class="links"><a href="https://onlinejudge.org/external/102/10268.pdf" rel="noopener" target="_blank">英文原題</a>　·　<a href="https://vjudge.net/problem/UVA-10268" rel="noopener" target="_blank">VJudge 練習</a></div><p><b>題意：</b>每組兩行：代入值 x 與多項式係數（高次到常數），求導數在 x 的值。</p><p class="tip"><b>記憶口訣：</b>先數係數個數，導數用霍納法：ans*x+係數*次方。</p><div class="code-head"><h3>純 C 解答</h3><button onclick="copyCode(this)" type="button">複製程式</button></div><pre class="solution"><code>#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;string.h&gt;
+int main(void) {
+    char s[200000],*p;
+    long long x,a[20000],r;
+    int n,i;
+    while(fgets(s,sizeof(s),stdin)) {
+        x=atoll(s);
+        if(!fgets(s,sizeof(s),stdin)) break;
+        n=0;
+        p=strtok(s," \t\r\n");
+        while(p) {
+            a[n++]=atoll(p);
+            p=strtok(NULL," \t\r\n");
+        }
+        r=0;
+        for(i=0;i&lt;n-1;i++) r=r*x+a[i]*(n-1-i);
+        printf("%lld\n",r);
+    }
+    return 0;
+}</code></pre><details class="sample"><summary>展開自訂測資與預期輸出</summary><div class="small">輸入</div><pre>2
+1 2 3
+0
+4 5
+4
+9</pre><div class="small">輸出</div><pre>6
+4
+0</pre></details><div class="small">本機編譯及教材測資通過；尚未經正式評判 AC。</div><label class="done"><input data-check="10268" type="checkbox"/> 已能獨立默寫</label></article><article class="problem" data-id="10783" id="p10783"><a class="back" href="#top">回索引 ↑</a><div class="tag">第 19 題 · CPE10453</div><h2>UVa 10783 — Odd Sum</h2><div class="links"><a href="https://onlinejudge.org/external/107/10783.pdf" rel="noopener" target="_blank">英文原題</a>　·　<a href="https://vjudge.net/problem/UVA-10783" rel="noopener" target="_blank">VJudge 練習</a></div><p><b>題意：</b>每組給定 a、b，求閉區間內所有奇數的總和，附 Case 序號。</p><p class="tip"><b>記憶口訣：</b>for 從 a 到 b，奇數就加。</p><div class="code-head"><h3>純 C 解答</h3><button onclick="copyCode(this)" type="button">複製程式</button></div><pre class="solution"><code>#include &lt;stdio.h&gt;
+int main(void) {
+    int t,k,a,b,i,s;
+    scanf("%d", &amp;t);
+    for(k=1;k&lt;=t;k++) {
+        scanf("%d%d", &amp;a,&amp;b);
+        s=0;
+        for(i=a;i&lt;=b;i++) if(i%2) s+=i;
+        printf("Case %d: %d\n",k,s);
+    }
+    return 0;
+}</code></pre><details class="sample"><summary>展開自訂測資與預期輸出</summary><div class="small">輸入</div><pre>2
+1
+5
+2
+4</pre><div class="small">輸出</div><pre>Case 1: 9
+Case 2: 3</pre></details><div class="small">本機編譯及教材測資通過；尚未經正式評判 AC。</div><label class="done"><input data-check="10783" type="checkbox"/> 已能獨立默寫</label></article><article class="problem" data-id="10812" id="p10812"><a class="back" href="#top">回索引 ↑</a><div class="tag">第 20 題 · CPE10454</div><h2>UVa 10812 — Beat the Spread!</h2><div class="links"><a href="https://onlinejudge.org/external/108/10812.pdf" rel="noopener" target="_blank">英文原題</a>　·　<a href="https://vjudge.net/problem/UVA-10812" rel="noopener" target="_blank">VJudge 練習</a></div><p><b>題意：</b>給比賽兩隊分數的和 s 與差 d，求原分數（大者在前）；不可能則輸出 impossible。</p><p class="tip"><b>記憶口訣：</b>s&gt;=d，且 s-d 為偶數；答案 (s+d)/2、(s-d)/2。</p><div class="code-head"><h3>純 C 解答</h3><button onclick="copyCode(this)" type="button">複製程式</button></div><pre class="solution"><code>#include &lt;stdio.h&gt;
+int main(void) {
+    int t,s,d;
+    scanf("%d", &amp;t);
+    while(t--) {
+        scanf("%d%d", &amp;s,&amp;d);
+        if(s&lt;d || (s-d)%2) puts("impossible");
+        else printf("%d %d\n",(s+d)/2,(s-d)/2);
+    }
+    return 0;
+}</code></pre><details class="sample"><summary>展開自訂測資與預期輸出</summary><div class="small">輸入</div><pre>3
+40 20
+20 40
+5 2</pre><div class="small">輸出</div><pre>30 10
+impossible
+impossible</pre></details><div class="small">本機編譯及教材測資通過；尚未經正式評判 AC。</div><label class="done"><input data-check="10812" type="checkbox"/> 已能獨立默寫</label></article><article class="problem" data-id="11349" id="p11349"><a class="back" href="#top">回索引 ↑</a><div class="tag">第 21 題 · CPE10478</div><h2>UVa 11349 — Symmetric Matrix</h2><div class="links"><a href="https://onlinejudge.org/external/113/11349.pdf" rel="noopener" target="_blank">英文原題</a>　·　<a href="https://vjudge.net/problem/UVA-11349" rel="noopener" target="_blank">VJudge 練習</a></div><p><b>題意：</b>判斷方陣是否所有元素非負，且繞中心旋轉 180 度仍相同。</p><p class="tip"><b>記憶口訣：</b>攤平成一維陣列，a[i] 與 a[n*n-1-i] 比較。</p><div class="code-head"><h3>純 C 解答</h3><button onclick="copyCode(this)" type="button">複製程式</button></div><pre class="solution"><code>#include &lt;stdio.h&gt;
+int main(void) {
+    long long a[10000];
+    int t,k,n,i,ok;
+    scanf("%d", &amp;t);
+    for(k=1;k&lt;=t;k++) {
+        scanf(" N = %d", &amp;n);
+        n*=n; ok=1;
+        for(i=0;i&lt;n;i++) scanf("%lld", &amp;a[i]);
+        for(i=0;i&lt;n;i++)
+            if(a[i]&lt;0 || a[i]!=a[n-1-i]) ok=0;
+        printf("Test #%d: %s\n",k,
+               ok?"Symmetric.":"Non-symmetric.");
+    }
+    return 0;
+}</code></pre><details class="sample"><summary>展開自訂測資與預期輸出</summary><div class="small">輸入</div><pre>2
+N = 2
+1 2
+2 1
+N = 1
+-1</pre><div class="small">輸出</div><pre>Test #1: Symmetric.
+Test #2: Non-symmetric.</pre></details><div class="small">本機編譯及教材測資通過；尚未經正式評判 AC。</div><label class="done"><input data-check="11349" type="checkbox"/> 已能獨立默寫</label></article><article class="problem" data-id="11461" id="p11461"><a class="back" href="#top">回索引 ↑</a><div class="tag">第 22 題 · CPE10480</div><h2>UVa 11461 — Square Numbers</h2><div class="links"><a href="https://onlinejudge.org/external/114/11461.pdf" rel="noopener" target="_blank">英文原題</a>　·　<a href="https://vjudge.net/problem/UVA-11461" rel="noopener" target="_blank">VJudge 練習</a></div><p><b>題意：</b>計算 a 到 b 之間有幾個完全平方數，0 0 結束。</p><p class="tip"><b>記憶口訣：</b>不用 sqrt，直接枚舉 i*i&lt;=b。</p><div class="code-head"><h3>純 C 解答</h3><button onclick="copyCode(this)" type="button">複製程式</button></div><pre class="solution"><code>#include &lt;stdio.h&gt;
+int main(void) {
+    int a,b,i,c;
+    while(scanf("%d%d", &amp;a,&amp;b)==2 &amp;&amp; (a||b)) {
+        c=0;
+        for(i=1;i*i&lt;=b;i++) if(i*i&gt;=a) c++;
+        printf("%d\n",c);
+    }
+    return 0;
+}</code></pre><details class="sample"><summary>展開自訂測資與預期輸出</summary><div class="small">輸入</div><pre>1 4
+5 8
+0 0</pre><div class="small">輸出</div><pre>2
+0</pre></details><div class="small">本機編譯及教材測資通過；尚未經正式評判 AC。</div><label class="done"><input data-check="11461" type="checkbox"/> 已能獨立默寫</label></article><article class="problem" data-id="11063" id="p11063"><a class="back" href="#top">回索引 ↑</a><div class="tag">第 23 題 · CPE23621</div><h2>UVa 11063 — B2-Sequence</h2><div class="links"><a href="https://onlinejudge.org/external/110/11063.pdf" rel="noopener" target="_blank">英文原題</a>　·　<a href="https://vjudge.net/problem/UVA-11063" rel="noopener" target="_blank">VJudge 練習</a></div><p><b>題意：</b>數列必須為正且嚴格遞增，所有 i&lt;=j 的兩數和不得重複。</p><p class="tip"><b>記憶口訣：</b>檢查順序，再用陣列記每個和（自己加自己也算）。</p><div class="code-head"><h3>純 C 解答</h3><button onclick="copyCode(this)" type="button">複製程式</button></div><pre class="solution"><code>#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+int main(void) {
+    int n,a[105],v[20001],i,j,s,k=0,ok;
+    while(scanf("%d", &amp;n)==1) {
+        memset(v,0,sizeof(v)); ok=1;
+        for(i=0;i&lt;n;i++) {
+            scanf("%d", &amp;a[i]);
+            if(a[i]&lt;1 || (i&gt;0 &amp;&amp; a[i]&lt;=a[i-1])) ok=0;
+        }
+        if(ok) {
+            for(i=0;i&lt;n;i++) for(j=i;j&lt;n;j++) {
+                s=a[i]+a[j];
+                if(v[s]) ok=0;
+                v[s]=1;
+            }
+        }
+        printf("Case #%d: It is %sa B2-Sequence.\n\n",
+               ++k,ok?"":"not ");
+    }
+    return 0;
+}</code></pre><details class="sample"><summary>展開自訂測資與預期輸出</summary><div class="small">輸入</div><pre>3
+1 2 4
+3
+1 2 3</pre><div class="small">輸出</div><pre>Case #1: It is a B2-Sequence.
+
+Case #2: It is not a B2-Sequence.</pre></details><div class="small">本機編譯及教材測資通過；尚未經正式評判 AC。</div><label class="done"><input data-check="11063" type="checkbox"/> 已能獨立默寫</label></article><article class="problem" data-id="10071" id="p10071"><a class="back" href="#top">回索引 ↑</a><div class="tag">第 24 題 · CPE10411</div><h2>UVa 10071 — Back to High School Physics</h2><div class="links"><a href="https://onlinejudge.org/external/100/10071.pdf" rel="noopener" target="_blank">英文原題</a>　·　<a href="https://vjudge.net/problem/UVA-10071" rel="noopener" target="_blank">VJudge 練習</a></div><p><b>題意：</b>輸入速度 v 與時間 t，求題目所定義的位移。</p><p class="tip"><b>記憶口訣：</b>直接記公式 2*v*t；讀到 EOF。</p><div class="code-head"><h3>純 C 解答</h3><button onclick="copyCode(this)" type="button">複製程式</button></div><pre class="solution"><code>#include &lt;stdio.h&gt;
+int main(void) {
+    int v,t;
+    while(scanf("%d%d", &amp;v,&amp;t)==2)
+        printf("%d\n",2*v*t);
+    return 0;
+}</code></pre><details class="sample"><summary>展開自訂測資與預期輸出</summary><div class="small">輸入</div><pre>0 0
+5 12
+-3 5</pre><div class="small">輸出</div><pre>0
+120
+-30</pre></details><div class="small">本機編譯及教材測資通過；尚未經正式評判 AC。</div><label class="done"><input data-check="10071" type="checkbox"/> 已能獨立默寫</label></article><article class="problem" data-id="10093" id="p10093"><a class="back" href="#top">回索引 ↑</a><div class="tag">第 25 題 · CPE10413</div><h2>UVa 10093 — An Easy Problem!</h2><div class="links"><a href="https://onlinejudge.org/external/100/10093.pdf" rel="noopener" target="_blank">英文原題</a>　·　<a href="https://vjudge.net/problem/UVA-10093" rel="noopener" target="_blank">VJudge 練習</a></div><p><b>題意：</b>給未知進位制的數字（0–9、A–Z、a–z），找最小合法底數 b，使其數值可被 b-1 整除。</p><p class="tip"><b>記憶口訣：</b>數字和可被 b-1 整除；b 至少是最大數字值加 1，且至少 2。</p><div class="code-head"><h3>純 C 解答</h3><button onclick="copyCode(this)" type="button">複製程式</button></div><pre class="solution"><code>#include &lt;stdio.h&gt;
+int main(void) {
+    char s[10000];
+    int i,v,sum,m,b;
+    while(fgets(s,sizeof(s),stdin)) {
+        sum=0; m=1;
+        for(i=0;s[i];i++) {
+            if(s[i]&gt;='0' &amp;&amp; s[i]&lt;='9') v=s[i]-'0';
+            else if(s[i]&gt;='A' &amp;&amp; s[i]&lt;='Z') v=s[i]-'A'+10;
+            else if(s[i]&gt;='a' &amp;&amp; s[i]&lt;='z') v=s[i]-'a'+36;
+            else continue;
+            sum+=v;
+            if(v&gt;m) m=v;
+        }
+        for(b=m+1;b&lt;=62;b++) if(sum%(b-1)==0) break;
+        if(b&lt;=62) printf("%d\n",b);
+        else puts("such number is impossible!");
+    }
+    return 0;
+}</code></pre><details class="sample"><summary>展開自訂測資與預期輸出</summary><div class="small">輸入</div><pre>1
+A
+z
+-10</pre><div class="small">輸出</div><pre>2
+11
+62
+2</pre></details><div class="small">本機編譯及教材測資通過；尚未經正式評判 AC。</div><label class="done"><input data-check="10093" type="checkbox"/> 已能獨立默寫</label></article><article class="problem" data-id="948" id="p948"><a class="back" href="#top">回索引 ↑</a><div class="tag">第 26 題 · CPE10401</div><h2>UVa 948 — Fibonaccimal Base</h2><div class="links"><a href="https://onlinejudge.org/external/9/948.pdf" rel="noopener" target="_blank">英文原題</a>　·　<a href="https://vjudge.net/problem/UVA-948" rel="noopener" target="_blank">VJudge 練習</a></div><p><b>題意：</b>將正整數轉成以 1、2、3、5、8... 為權重的費氏進位制。</p><p class="tip"><b>記憶口訣：</b>先建費氏陣列，從最大可用項往下貪婪扣除。</p><div class="code-head"><h3>純 C 解答</h3><button onclick="copyCode(this)" type="button">複製程式</button></div><pre class="solution"><code>#include &lt;stdio.h&gt;
+int main(void) {
+    int t,i,j,n,x;
+    long long f[46]={1,2};
+    for(i=2;i&lt;46;i++) f[i]=f[i-1]+f[i-2];
+    scanf("%d", &amp;t);
+    while(t--) {
+        scanf("%d", &amp;n); x=n;
+        printf("%d = ",n);
+        for(i=45;i&gt;0 &amp;&amp; f[i]&gt;x;i--);
+        for(j=i;j&gt;=0;j--) {
+            if(x&gt;=f[j]) { putchar('1'); x-=f[j]; }
+            else putchar('0');
+        }
+        puts(" (fib)");
+    }
+    return 0;
+}</code></pre><details class="sample"><summary>展開自訂測資與預期輸出</summary><div class="small">輸入</div><pre>3
+1
+10
+100</pre><div class="small">輸出</div><pre>1 = 1 (fib)
+10 = 10010 (fib)
+100 = 1000010100 (fib)</pre></details><div class="small">本機編譯及教材測資通過；尚未經正式評判 AC。</div><label class="done"><input data-check="948" type="checkbox"/> 已能獨立默寫</label></article><article class="problem" data-id="10019" id="p10019"><a class="back" href="#top">回索引 ↑</a><div class="tag">第 27 題 · CPE10403</div><h2>UVa 10019 — Funny Encryption Method</h2><div class="links"><a href="https://onlinejudge.org/external/100/10019.pdf" rel="noopener" target="_blank">英文原題</a>　·　<a href="https://vjudge.net/problem/UVA-10019" rel="noopener" target="_blank">VJudge 練習</a></div><p><b>題意：</b>同一串十進位數字，分別當十進位與十六進位數，求各自二進位中 1 的數量。</p><p class="tip"><b>記憶口訣：</b>十進位整數反覆除 2；十六進位只要加總每個數字的二進位 1 數。</p><div class="code-head"><h3>純 C 解答</h3><button onclick="copyCode(this)" type="button">複製程式</button></div><pre class="solution"><code>#include &lt;stdio.h&gt;
+int main(void) {
+    int t,n,x,a,b,d;
+    scanf("%d", &amp;t);
+    while(t--) {
+        scanf("%d", &amp;n);
+        a=b=0; x=n;
+        while(x) { a+=x%2; x/=2; }
+        while(n) {
+            d=n%10; n/=10;
+            while(d) { b+=d%2; d/=2; }
+        }
+        printf("%d %d\n",a,b);
+    }
+    return 0;
+}</code></pre><details class="sample"><summary>展開自訂測資與預期輸出</summary><div class="small">輸入</div><pre>2
+265
+0</pre><div class="small">輸出</div><pre>3 5
+0 0</pre></details><div class="small">本機編譯及教材測資通過；尚未經正式評判 AC。</div><label class="done"><input data-check="10019" type="checkbox"/> 已能獨立默寫</label></article><article class="problem" data-id="10931" id="p10931"><a class="back" href="#top">回索引 ↑</a><div class="tag">第 28 題 · CPE10461</div><h2>UVa 10931 — Parity</h2><div class="links"><a href="https://onlinejudge.org/external/109/10931.pdf" rel="noopener" target="_blank">英文原題</a>　·　<a href="https://vjudge.net/problem/UVA-10931" rel="noopener" target="_blank">VJudge 練習</a></div><p><b>題意：</b>輸入正整數，印出二進位表示法及其中 1 的數目；0 結束。</p><p class="tip"><b>記憶口訣：</b>除 2 取餘數存陣列，倒過來印。</p><div class="code-head"><h3>純 C 解答</h3><button onclick="copyCode(this)" type="button">複製程式</button></div><pre class="solution"><code>#include &lt;stdio.h&gt;
+int main(void) {
+    int n,a[32],i,k,c;
+    while(scanf("%d", &amp;n)==1 &amp;&amp; n) {
+        k=c=0;
+        while(n) {
+            a[k]=n%2; c+=a[k]; k++; n/=2;
+        }
+        printf("The parity of ");
+        for(i=k-1;i&gt;=0;i--) printf("%d",a[i]);
+        printf(" is %d (mod 2).\n",c);
+    }
+    return 0;
+}</code></pre><details class="sample"><summary>展開自訂測資與預期輸出</summary><div class="small">輸入</div><pre>5
+1
+0</pre><div class="small">輸出</div><pre>The parity of 101 is 2 (mod 2).
+The parity of 1 is 1 (mod 2).</pre></details><div class="small">本機編譯及教材測資通過；尚未經正式評判 AC。</div><label class="done"><input data-check="10931" type="checkbox"/> 已能獨立默寫</label></article><article class="problem" data-id="11005" id="p11005"><a class="back" href="#top">回索引 ↑</a><div class="tag">第 29 題 · CPE10466</div><h2>UVa 11005 — Cheapest Base</h2><div class="links"><a href="https://onlinejudge.org/external/110/11005.pdf" rel="noopener" target="_blank">英文原題</a>　·　<a href="https://vjudge.net/problem/UVA-11005" rel="noopener" target="_blank">VJudge 練習</a></div><p><b>題意：</b>給 36 個數字符號的使用成本，對每個查詢數字找成本最低的 2–36 進位制（並列全印）。</p><p class="tip"><b>記憶口訣：</b>每種底數用 %b 取數字，累加成本；記最低值。</p><div class="code-head"><h3>純 C 解答</h3><button onclick="copyCode(this)" type="button">複製程式</button></div><pre class="solution"><code>#include &lt;stdio.h&gt;
+int main(void) {
+    int t,k,i,q,b,c[36],v[37],best;
+    long long n,x;
+    scanf("%d", &amp;t);
+    for(k=1;k&lt;=t;k++) {
+        if(k&gt;1) puts("");
+        printf("Case %d:\n",k);
+        for(i=0;i&lt;36;i++) scanf("%d", &amp;c[i]);
+        scanf("%d", &amp;q);
+        while(q--) {
+            scanf("%lld", &amp;n); best=2147483647;
+            for(b=2;b&lt;=36;b++) {
+                x=n; v[b]=0;
+                do { v[b]+=c[x%b]; x/=b; } while(x);
+                if(v[b]&lt;best) best=v[b];
+            }
+            printf("Cheapest base(s) for number %lld:",n);
+            for(b=2;b&lt;=36;b++) if(v[b]==best) printf(" %d",b);
+            puts("");
+        }
+    }
+    return 0;
+}</code></pre><details class="sample"><summary>展開自訂測資與預期輸出</summary><div class="small">輸入</div><pre>1
+1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 
+2
+1
+36</pre><div class="small">輸出</div><pre>Case 1:
+Cheapest base(s) for number 1: 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36
+Cheapest base(s) for number 36: 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36</pre></details><div class="small">本機編譯及教材測資通過；尚未經正式評判 AC。</div><label class="done"><input data-check="11005" type="checkbox"/> 已能獨立默寫</label></article><article class="problem" data-id="10050" id="p10050"><a class="back" href="#top">回索引 ↑</a><div class="tag">第 30 題 · CPE10517</div><h2>UVa 10050 — Hartals</h2><div class="links"><a href="https://onlinejudge.org/external/100/10050.pdf" rel="noopener" target="_blank">英文原題</a>　·　<a href="https://vjudge.net/problem/UVA-10050" rel="noopener" target="_blank">VJudge 練習</a></div><p><b>題意：</b>給總天數及各政黨罷工週期，統計罷工日數，不計星期五及六，重疊只算一次。</p><p class="tip"><b>記憶口訣：</b>用陣列標記倍數日；第 1 天是星期日。</p><div class="code-head"><h3>純 C 解答</h3><button onclick="copyCode(this)" type="button">複製程式</button></div><pre class="solution"><code>#include &lt;stdio.h&gt;
+int main(void) {
+    int t,n,p,h,i,c,v[3651];
+    scanf("%d", &amp;t);
+    while(t--) {
+        scanf("%d%d", &amp;n,&amp;p);
+        for(i=1;i&lt;=n;i++) v[i]=0;
+        while(p--) {
+            scanf("%d", &amp;h);
+            for(i=h;i&lt;=n;i+=h) v[i]=1;
+        }
+        c=0;
+        for(i=1;i&lt;=n;i++) if(i%7!=6 &amp;&amp; i%7!=0 &amp;&amp; v[i]) c++;
+        printf("%d\n",c);
+    }
+    return 0;
+}</code></pre><details class="sample"><summary>展開自訂測資與預期輸出</summary><div class="small">輸入</div><pre>1
+14
+3
+3
+4
+8</pre><div class="small">輸出</div><pre>5</pre></details><div class="small">本機編譯及教材測資通過；尚未經正式評判 AC。</div><label class="done"><input data-check="10050" type="checkbox"/> 已能獨立默寫</label></article><article class="problem" data-id="10193" id="p10193"><a class="back" href="#top">回索引 ↑</a><div class="tag">第 31 題 · CPE10421</div><h2>UVa 10193 — All You Need Is Love!</h2><div class="links"><a href="https://onlinejudge.org/external/101/10193.pdf" rel="noopener" target="_blank">英文原題</a>　·　<a href="https://vjudge.net/problem/UVA-10193" rel="noopener" target="_blank">VJudge 練習</a></div><p><b>題意：</b>將兩個二進位字串轉十進位，判斷最大公因數是否大於 1。</p><p class="tip"><b>記憶口訣：</b>轉換 x=x*2+位數；輾轉相除直到 b=0。</p><div class="code-head"><h3>純 C 解答</h3><button onclick="copyCode(this)" type="button">複製程式</button></div><pre class="solution"><code>#include &lt;stdio.h&gt;
+int main(void) {
+    int t,k,i,a,b,r;
+    char s[35],u[35];
+    scanf("%d", &amp;t);
+    for(k=1;k&lt;=t;k++) {
+        scanf("%34s%34s",s,u); a=b=0;
+        for(i=0;s[i];i++) a=a*2+s[i]-'0';
+        for(i=0;u[i];i++) b=b*2+u[i]-'0';
+        while(b) { r=a%b; a=b; b=r; }
+        printf("Pair #%d: %s\n",k,a&gt;1?
+               "All you need is love!":"Love is not all you need!");
+    }
+    return 0;
+}</code></pre><details class="sample"><summary>展開自訂測資與預期輸出</summary><div class="small">輸入</div><pre>2
+110
+100
+101
+11</pre><div class="small">輸出</div><pre>Pair #1: All you need is love!
+Pair #2: Love is not all you need!</pre></details><div class="small">本機編譯及教材測資通過；尚未經正式評判 AC。</div><label class="done"><input data-check="10193" type="checkbox"/> 已能獨立默寫</label></article><article class="problem" data-id="10190" id="p10190"><a class="back" href="#top">回索引 ↑</a><div class="tag">第 32 題 · CPE10419</div><h2>UVa 10190 — Divide, But Not Quite Conquer!</h2><div class="links"><a href="https://onlinejudge.org/external/101/10190.pdf" rel="noopener" target="_blank">英文原題</a>　·　<a href="https://vjudge.net/problem/UVA-10190" rel="noopener" target="_blank">VJudge 練習</a></div><p><b>題意：</b>判斷 n 是否能一直整除 m 並嚴格遞減直到 1，成功印出序列，否則 Boring!。</p><p class="tip"><b>記憶口訣：</b>n、m 都須大於 1；先試除確認，再印序列。</p><div class="code-head"><h3>純 C 解答</h3><button onclick="copyCode(this)" type="button">複製程式</button></div><pre class="solution"><code>#include &lt;stdio.h&gt;
+int main(void) {
+    long long n,m,x;
+    while(scanf("%lld%lld", &amp;n,&amp;m)==2) {
+        if(n&lt;=1 || m&lt;=1) { puts("Boring!"); continue; }
+        x=n;
+        while(x&gt;1 &amp;&amp; x%m==0) x/=m;
+        if(x!=1) puts("Boring!");
+        else {
+            while(n&gt;1) { printf("%lld ",n); n/=m; }
+            puts("1");
+        }
+    }
+    return 0;
+}</code></pre><details class="sample"><summary>展開自訂測資與預期輸出</summary><div class="small">輸入</div><pre>8 2
+10 2
+1 2</pre><div class="small">輸出</div><pre>8 4 2 1
+Boring!
+Boring!</pre></details><div class="small">本機編譯及教材測資通過；尚未經正式評判 AC。</div><label class="done"><input data-check="10190" type="checkbox"/> 已能獨立默寫</label></article><article class="problem" data-id="10235" id="p10235"><a class="back" href="#top">回索引 ↑</a><div class="tag">第 33 題 · CPE10428</div><h2>UVa 10235 — Simply Emirp</h2><div class="links"><a href="https://onlinejudge.org/external/102/10235.pdf" rel="noopener" target="_blank">英文原題</a>　·　<a href="https://vjudge.net/problem/UVA-10235" rel="noopener" target="_blank">VJudge 練習</a></div><p><b>題意：</b>判斷 n 是否為質數；若反轉後也是質數且不同於原數，則為 emirp。</p><p class="tip"><b>記憶口訣：</b>試除到 i*i&lt;=n；反轉 x=x*10+n%10。</p><div class="code-head"><h3>純 C 解答</h3><button onclick="copyCode(this)" type="button">複製程式</button></div><pre class="solution"><code>#include &lt;stdio.h&gt;
+int prime(int n) {
+    int i;
+    if(n&lt;2) return 0;
+    for(i=2;i*i&lt;=n;i++) if(n%i==0) return 0;
+    return 1;
+}
+int main(void) {
+    int n,x,r;
+    while(scanf("%d", &amp;n)==1) {
+        x=n; r=0;
+        while(x) { r=r*10+x%10; x/=10; }
+        if(!prime(n)) printf("%d is not prime.\n",n);
+        else if(r!=n &amp;&amp; prime(r)) printf("%d is emirp.\n",n);
+        else printf("%d is prime.\n",n);
+    }
+    return 0;
+}</code></pre><details class="sample"><summary>展開自訂測資與預期輸出</summary><div class="small">輸入</div><pre>17
+11
+12</pre><div class="small">輸出</div><pre>17 is emirp.
+11 is prime.
+12 is not prime.</pre></details><div class="small">本機編譯及教材測資通過；尚未經正式評判 AC。</div><label class="done"><input data-check="10235" type="checkbox"/> 已能獨立默寫</label></article><article class="problem" data-id="10922" id="p10922"><a class="back" href="#top">回索引 ↑</a><div class="tag">第 34 題 · CPE10458</div><h2>UVa 10922 — 2 the 9s</h2><div class="links"><a href="https://onlinejudge.org/external/109/10922.pdf" rel="noopener" target="_blank">英文原題</a>　·　<a href="https://vjudge.net/problem/UVA-10922" rel="noopener" target="_blank">VJudge 練習</a></div><p><b>題意：</b>給很長的整數，判斷是否為 9 的倍數，若是則輸出反覆各位加總到 9 的 degree；0 結束。</p><p class="tip"><b>記憶口訣：</b>先加總字串，能整除 9 才繼續；單獨 9 的 degree 是 1。</p><div class="code-head"><h3>純 C 解答</h3><button onclick="copyCode(this)" type="button">複製程式</button></div><pre class="solution"><code>#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+int main(void) {
+    char s[1010];
+    int i,n,x,k;
+    while(scanf("%1009s",s)==1 &amp;&amp; strcmp(s,"0")) {
+        n=0;
+        for(i=0;s[i];i++) n+=s[i]-'0';
+        if(n%9) printf("%s is not a multiple of 9.\n",s);
+        else {
+            k=1;
+            while(n&gt;9) {
+                x=0;
+                while(n) { x+=n%10; n/=10; }
+                n=x; k++;
+            }
+            printf("%s is a multiple of 9 and has 9-degree %d.\n",s,k);
+        }
+    }
+    return 0;
+}</code></pre><details class="sample"><summary>展開自訂測資與預期輸出</summary><div class="small">輸入</div><pre>9
+999
+10
+0</pre><div class="small">輸出</div><pre>9 is a multiple of 9 and has 9-degree 1.
+999 is a multiple of 9 and has 9-degree 2.
+10 is not a multiple of 9.</pre></details><div class="small">本機編譯及教材測資通過；尚未經正式評判 AC。</div><label class="done"><input data-check="10922" type="checkbox"/> 已能獨立默寫</label></article><article class="problem" data-id="11417" id="p11417"><a class="back" href="#top">回索引 ↑</a><div class="tag">第 35 題 · CPE11076</div><h2>UVa 11417 — GCD</h2><div class="links"><a href="https://onlinejudge.org/external/114/11417.pdf" rel="noopener" target="_blank">英文原題</a>　·　<a href="https://vjudge.net/problem/UVA-11417" rel="noopener" target="_blank">VJudge 練習</a></div><p><b>題意：</b>給 n，求所有 1&lt;=i&lt;j&lt;=n 的 gcd(i,j) 總和；0 結束。</p><p class="tip"><b>記憶口訣：</b>兩層迴圈枚舉，裡面直接輾轉相除。</p><div class="code-head"><h3>純 C 解答</h3><button onclick="copyCode(this)" type="button">複製程式</button></div><pre class="solution"><code>#include &lt;stdio.h&gt;
+int main(void) {
+    int n,i,j,a,b,r,s;
+    while(scanf("%d", &amp;n)==1 &amp;&amp; n) {
+        s=0;
+        for(i=1;i&lt;n;i++) for(j=i+1;j&lt;=n;j++) {
+            a=i; b=j;
+            while(b) { r=a%b; a=b; b=r; }
+            s+=a;
+        }
+        printf("%d\n",s);
+    }
+    return 0;
+}</code></pre><details class="sample"><summary>展開自訂測資與預期輸出</summary><div class="small">輸入</div><pre>3
+4
+0</pre><div class="small">輸出</div><pre>3
+7</pre></details><div class="small">本機編譯及教材測資通過；尚未經正式評判 AC。</div><label class="done"><input data-check="11417" type="checkbox"/> 已能獨立默寫</label></article><article class="problem" data-id="10908" id="p10908"><a class="back" href="#top">回索引 ↑</a><div class="tag">第 36 題 · CPE10456</div><h2>UVa 10908 — Largest Square</h2><div class="links"><a href="https://onlinejudge.org/external/109/10908.pdf" rel="noopener" target="_blank">英文原題</a>　·　<a href="https://vjudge.net/problem/UVA-10908" rel="noopener" target="_blank">VJudge 練習</a></div><p><b>題意：</b>每個查詢給中心座標，求以它為中心、所有字元相同的最大正方形邊長。</p><p class="tip"><b>記憶口訣：</b>從半徑 1 往外擴，超界或外圈不同就停；答案 2*r-1。</p><div class="code-head"><h3>純 C 解答</h3><button onclick="copyCode(this)" type="button">複製程式</button></div><pre class="solution"><code>#include &lt;stdio.h&gt;
+int main(void) {
+    char a[105][105];
+    int t,m,n,q,x,y,r,i,j,ok;
+    scanf("%d", &amp;t);
+    while(t--) {
+        scanf("%d%d%d", &amp;m,&amp;n,&amp;q);
+        printf("%d %d %d\n",m,n,q);
+        for(i=0;i&lt;m;i++) scanf("%104s",a[i]);
+        while(q--) {
+            scanf("%d%d", &amp;x,&amp;y);
+            for(r=1;;r++) {
+                if(x-r&lt;0 || x+r&gt;=m || y-r&lt;0 || y+r&gt;=n) break;
+                ok=1;
+                for(i=x-r;i&lt;=x+r;i++) for(j=y-r;j&lt;=y+r;j++)
+                    if(a[i][j]!=a[x][y]) ok=0;
+                if(!ok) break;
+            }
+            printf("%d\n",2*r-1);
+        }
+    }
+    return 0;
+}</code></pre><details class="sample"><summary>展開自訂測資與預期輸出</summary><div class="small">輸入</div><pre>1
+3 3 2
+aaa
+aaa
+aaa
+1 1
+0 0</pre><div class="small">輸出</div><pre>3 3 2
+3
+1</pre></details><div class="small">本機編譯及教材測資通過；尚未經正式評判 AC。</div><label class="done"><input data-check="10908" type="checkbox"/> 已能獨立默寫</label></article><article class="problem" data-id="10221" id="p10221"><a class="back" href="#top">回索引 ↑</a><div class="tag">第 37 題 · CPE10424</div><h2>UVa 10221 — Satellites</h2><div class="links"><a href="https://onlinejudge.org/external/102/10221.pdf" rel="noopener" target="_blank">英文原題</a>　·　<a href="https://vjudge.net/problem/UVA-10221" rel="noopener" target="_blank">VJudge 練習</a></div><p><b>題意：</b>給衛星離地高度、角度（degree 或 minute），求兩衛星間較短弧長及弦長。</p><p class="tip"><b>記憶口訣：</b>半徑 6440+s；角度轉弧度；弧長 r*a、弦長 2*r*sin(a/2)。 超過一圈先取餘數。</p><div class="code-head"><h3>純 C 解答</h3><button onclick="copyCode(this)" type="button">複製程式</button></div><pre class="solution"><code>#include &lt;stdio.h&gt;
+#include &lt;math.h&gt;
+#include &lt;string.h&gt;
+int main(void) {
+    double s,a,r;
+    char u[10];
+    while(scanf("%lf%lf%9s", &amp;s,&amp;a,u)==3) {
+        if(strcmp(u,"min")==0) a/=60;
+        a=fmod(a,360);
+        if(a&lt;0) a+=360;
+        if(a&gt;180) a=360-a;
+        a=a*acos(-1.0)/180; r=s+6440;
+        printf("%.6f %.6f\n",r*a,2*r*sin(a/2));
+    }
+    return 0;
+}</code></pre><details class="sample"><summary>展開自訂測資與預期輸出</summary><div class="small">輸入</div><pre>0 0 deg
+0 180 deg
+0 450 deg</pre><div class="small">輸出</div><pre>0.000000 0.000000
+20231.856689 12880.000000
+10115.928345 9107.535342</pre></details><div class="small">本機編譯及教材測資通過；尚未經正式評判 AC。</div><label class="done"><input data-check="10221" type="checkbox"/> 已能獨立默寫</label></article><article class="problem" data-id="10642" id="p10642"><a class="back" href="#top">回索引 ↑</a><div class="tag">第 38 題 · CPE10447</div><h2>UVa 10642 — Can You Solve It?</h2><div class="links"><a href="https://onlinejudge.org/external/106/10642.pdf" rel="noopener" target="_blank">英文原題</a>　·　<a href="https://vjudge.net/problem/UVA-10642" rel="noopener" target="_blank">VJudge 練習</a></div><p><b>題意：</b>依斜線順序為第一象限整數座標編號，求起點到終點所需步數。</p><p class="tip"><b>記憶口訣：</b>座標編號 (x+y)*(x+y+1)/2+x；終點減起點。</p><div class="code-head"><h3>純 C 解答</h3><button onclick="copyCode(this)" type="button">複製程式</button></div><pre class="solution"><code>#include &lt;stdio.h&gt;
+int main(void) {
+    long long x,y,a,b,s,e;
+    int t,k;
+    scanf("%d", &amp;t);
+    for(k=1;k&lt;=t;k++) {
+        scanf("%lld%lld%lld%lld", &amp;x,&amp;y,&amp;a,&amp;b);
+        s=(x+y)*(x+y+1)/2+x;
+        e=(a+b)*(a+b+1)/2+a;
+        printf("Case %d: %lld\n",k,e-s);
+    }
+    return 0;
+}</code></pre><details class="sample"><summary>展開自訂測資與預期輸出</summary><div class="small">輸入</div><pre>2
+0 0 1 0
+0 1 1 1</pre><div class="small">輸出</div><pre>Case 1: 2
+Case 2: 3</pre></details><div class="small">本機編譯及教材測資通過；尚未經正式評判 AC。</div><label class="done"><input data-check="10642" type="checkbox"/> 已能獨立默寫</label></article><article class="problem" data-id="10242" id="p10242"><a class="back" href="#top">回索引 ↑</a><div class="tag">第 39 題 · CPE10566</div><h2>UVa 10242 — Fourth Point!!</h2><div class="links"><a href="https://onlinejudge.org/external/102/10242.pdf" rel="noopener" target="_blank">英文原題</a>　·　<a href="https://vjudge.net/problem/UVA-10242" rel="noopener" target="_blank">VJudge 練習</a></div><p><b>題意：</b>給平行四邊形兩條相鄰邊的四個端點（其中一點重複），求剩下第四頂點。</p><p class="tip"><b>記憶口訣：</b>四個點相加，再減掉重複點三次。</p><div class="code-head"><h3>純 C 解答</h3><button onclick="copyCode(this)" type="button">複製程式</button></div><pre class="solution"><code>#include &lt;stdio.h&gt;
+int main(void) {
+    double x[4],y[4];
+    int i,j,k;
+    while(scanf("%lf%lf", &amp;x[0],&amp;y[0])==2) {
+        for(i=1;i&lt;4;i++) scanf("%lf%lf", &amp;x[i],&amp;y[i]);
+        k=0;
+        for(i=0;i&lt;4;i++) for(j=i+1;j&lt;4;j++)
+            if(x[i]==x[j] &amp;&amp; y[i]==y[j]) k=i;
+        printf("%.3f %.3f\n",x[0]+x[1]+x[2]+x[3]-3*x[k],
+                              y[0]+y[1]+y[2]+y[3]-3*y[k]);
+    }
+    return 0;
+}</code></pre><details class="sample"><summary>展開自訂測資與預期輸出</summary><div class="small">輸入</div><pre>0 0 1 0 1 0 1 1</pre><div class="small">輸出</div><pre>0.000 1.000</pre></details><div class="small">本機編譯及教材測資通過；尚未經正式評判 AC。</div><label class="done"><input data-check="10242" type="checkbox"/> 已能獨立默寫</label></article><article class="problem" data-id="10057" id="p10057"><a class="back" href="#top">回索引 ↑</a><div class="tag">第 40 題 · CPE10409</div><h2>UVa 10057 — A Mid-Summer Night's Dream</h2><div class="links"><a href="https://onlinejudge.org/external/100/10057.pdf" rel="noopener" target="_blank">英文原題</a>　·　<a href="https://vjudge.net/problem/UVA-10057" rel="noopener" target="_blank">VJudge 練習</a></div><p><b>題意：</b>找使所有數字絕對差總和最小的整數 A；輸出最小 A、輸入中符合的元素個數、所有可能 A 的個數。</p><p class="tip"><b>記憶口訣：</b>計數排序；找左、右中位數 l,r，統計端點次數，r-l+1。</p><div class="code-head"><h3>純 C 解答</h3><button onclick="copyCode(this)" type="button">複製程式</button></div><pre class="solution"><code>#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+int main(void) {
+    int n,a[65536],i,x,s,l,r,c;
+    while(scanf("%d", &amp;n)==1) {
+        memset(a,0,sizeof(a));
+        for(i=0;i&lt;n;i++) { scanf("%d", &amp;x); a[x]++; }
+        s=0; l=r=-1;
+        for(i=0;i&lt;65536;i++) {
+            s+=a[i];
+            if(l==-1 &amp;&amp; s&gt;(n-1)/2) l=i;
+            if(s&gt;n/2) { r=i; break; }
+        }
+        c=a[l];
+        if(l!=r) c+=a[r];
+        printf("%d %d %d\n",l,c,r-l+1);
+    }
+    return 0;
+}</code></pre><details class="sample"><summary>展開自訂測資與預期輸出</summary><div class="small">輸入</div><pre>4
+1
+2
+3
+4
+3
+1
+1
+4</pre><div class="small">輸出</div><pre>2 2 2
+1 2 1</pre></details><div class="small">本機編譯及教材測資通過；尚未經正式評判 AC。</div><label class="done"><input data-check="10057" type="checkbox"/> 已能獨立默寫</label></article><article class="problem" data-id="10062" id="p10062"><a class="back" href="#top">回索引 ↑</a><div class="tag">第 41 題 · CPE10410</div><h2>UVa 10062 — Tell Me the Frequencies!</h2><div class="links"><a href="https://onlinejudge.org/external/100/10062.pdf" rel="noopener" target="_blank">英文原題</a>　·　<a href="https://vjudge.net/problem/UVA-10062" rel="noopener" target="_blank">VJudge 練習</a></div><p><b>題意：</b>每行統計 ASCII 字元頻率，依頻率由小到大；同頻率 ASCII 由大到小。各組間空一行。</p><p class="tip"><b>記憶口訣：</b>128 格計數；每次從大 ASCII 往小找最少非零頻率。</p><div class="code-head"><h3>純 C 解答</h3><button onclick="copyCode(this)" type="button">複製程式</button></div><pre class="solution"><code>#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+int main(void) {
+    char s[1010];
+    int a[128],i,k,f=0;
+    while(fgets(s,sizeof(s),stdin)) {
+        if(f++) puts("");
+        memset(a,0,sizeof(a));
+        for(i=0;s[i] &amp;&amp; s[i]!='\n' &amp;&amp; s[i]!='\r';i++)
+            a[(unsigned char)s[i]]++;
+        while(1) {
+            k=-1;
+            for(i=127;i&gt;=0;i--)
+                if(a[i] &amp;&amp; (k==-1 || a[i]&lt;a[k])) k=i;
+            if(k==-1) break;
+            printf("%d %d\n",k,a[k]); a[k]=0;
+        }
+    }
+    return 0;
+}</code></pre><details class="sample"><summary>展開自訂測資與預期輸出</summary><div class="small">輸入</div><pre>AAABBC
+zzxy</pre><div class="small">輸出</div><pre>67 1
+66 2
+65 3
+
+121 1
+120 1
+122 2</pre></details><div class="small">本機編譯及教材測資通過；尚未經正式評判 AC。</div><label class="done"><input data-check="10062" type="checkbox"/> 已能獨立默寫</label></article><article class="problem" data-id="299" id="p299"><a class="back" href="#top">回索引 ↑</a><div class="tag">第 42 題 · CPE22811</div><h2>UVa 299 — Train Swapping</h2><div class="links"><a href="https://onlinejudge.org/external/2/299.pdf" rel="noopener" target="_blank">英文原題</a>　·　<a href="https://vjudge.net/problem/UVA-299" rel="noopener" target="_blank">VJudge 練習</a></div><p><b>題意：</b>求一列車廂編號排序所需最少相鄰交換次數。</p><p class="tip"><b>記憶口訣：</b>直接數逆序對：i&lt;j 且 a[i]&gt;a[j]。</p><div class="code-head"><h3>純 C 解答</h3><button onclick="copyCode(this)" type="button">複製程式</button></div><pre class="solution"><code>#include &lt;stdio.h&gt;
+int main(void) {
+    int t,n,a[55],i,j,c;
+    scanf("%d", &amp;t);
+    while(t--) {
+        scanf("%d", &amp;n);
+        for(i=0;i&lt;n;i++) scanf("%d", &amp;a[i]);
+        c=0;
+        for(i=0;i&lt;n;i++) for(j=i+1;j&lt;n;j++)
+            if(a[i]&gt;a[j]) c++;
+        printf("Optimal train swapping takes %d swaps.\n",c);
+    }
+    return 0;
+}</code></pre><details class="sample"><summary>展開自訂測資與預期輸出</summary><div class="small">輸入</div><pre>2
+3
+3 2 1
+3
+1 2 3</pre><div class="small">輸出</div><pre>Optimal train swapping takes 3 swaps.
+Optimal train swapping takes 0 swaps.</pre></details><div class="small">本機編譯及教材測資通過；尚未經正式評判 AC。</div><label class="done"><input data-check="299" type="checkbox"/> 已能獨立默寫</label></article><article class="problem" data-id="10226" id="p10226"><a class="back" href="#top">回索引 ↑</a><div class="tag">第 43 題 · CPE10426</div><h2>UVa 10226 — Hardwood Species</h2><div class="links"><a href="https://onlinejudge.org/external/102/10226.pdf" rel="noopener" target="_blank">英文原題</a>　·　<a href="https://vjudge.net/problem/UVA-10226" rel="noopener" target="_blank">VJudge 練習</a></div><p><b>題意：</b>每組列出樹種名稱（可能含空格），按字母順序輸出各樹種占總數的百分比至小數四位。</p><p class="tip"><b>記憶口訣：</b>用雜湊陣列快速計數，最後把樹種依名稱排序；空行分組。</p><div class="code-head"><h3>純 C 解答</h3><button onclick="copyCode(this)" type="button">複製程式</button></div><pre class="solution"><code>#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;string.h&gt;
+struct Tree { char s[32]; int n; } a[20011];
+int cmp(const void *x,const void *y) {
+    const struct Tree *p=x,*q=y;
+    return strcmp(p-&gt;s,q-&gt;s);
+}
+int main(void) {
+    char s[40];
+    int t,i,total,k;
+    unsigned h;
+    fgets(s,sizeof(s),stdin); t=atoi(s);
+    fgets(s,sizeof(s),stdin);
+    while(t--) {
+        memset(a,0,sizeof(a)); total=0;
+        while(fgets(s,sizeof(s),stdin)) {
+            s[strcspn(s,"\r\n")]=0;
+            if(!s[0]) break;
+            h=0;
+            for(i=0;s[i];i++) h=(h*31+(unsigned char)s[i])%20011;
+            while(a[h].n &amp;&amp; strcmp(a[h].s,s)) h=(h+1)%20011;
+            if(!a[h].n) strcpy(a[h].s,s);
+            a[h].n++; total++;
+        }
+        qsort(a,20011,sizeof(a[0]),cmp);
+        for(k=0;k&lt;20011;k++) if(a[k].n)
+            printf("%s %.4f\n",a[k].s,100.0*a[k].n/total);
+        if(t) puts("");
+    }
+    return 0;
+}</code></pre><details class="sample"><summary>展開自訂測資與預期輸出</summary><div class="small">輸入</div><pre>2
+
+Red Maple
+Oak
+Oak
+
+Ash</pre><div class="small">輸出</div><pre>Oak 66.6667
+Red Maple 33.3333
+
+Ash 100.0000</pre></details><div class="small">本機編譯及教材測資通過；尚未經正式評判 AC。</div><label class="done"><input data-check="10226" type="checkbox"/> 已能獨立默寫</label></article><article class="problem" data-id="10189" id="p10189"><a class="back" href="#top">回索引 ↑</a><div class="tag">第 44 題 · CPE10418</div><h2>UVa 10189 — Minesweeper</h2><div class="links"><a href="https://onlinejudge.org/external/101/10189.pdf" rel="noopener" target="_blank">英文原題</a>　·　<a href="https://vjudge.net/problem/UVA-10189" rel="noopener" target="_blank">VJudge 練習</a></div><p><b>題意：</b>給地雷圖，將每個非地雷格換成周圍八格的地雷數。</p><p class="tip"><b>記憶口訣：</b>外圍加一圈空白，避免檢查邊界；3x3 九宮格計數。</p><div class="code-head"><h3>純 C 解答</h3><button onclick="copyCode(this)" type="button">複製程式</button></div><pre class="solution"><code>#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+int main(void) {
+    char a[102][102],s[105];
+    int n,m,i,j,x,y,c,k=0;
+    while(scanf("%d%d", &amp;n,&amp;m)==2 &amp;&amp; (n||m)) {
+        memset(a,0,sizeof(a));
+        for(i=1;i&lt;=n;i++) {
+            scanf("%104s",s);
+            for(j=1;j&lt;=m;j++) a[i][j]=s[j-1];
+        }
+        if(k) puts("");
+        printf("Field #%d:\n",++k);
+        for(i=1;i&lt;=n;i++) {
+            for(j=1;j&lt;=m;j++) {
+                if(a[i][j]=='*') putchar('*');
+                else {
+                    c=0;
+                    for(x=i-1;x&lt;=i+1;x++) for(y=j-1;y&lt;=j+1;y++)
+                        if(a[x][y]=='*') c++;
+                    printf("%d",c);
+                }
+            }
+            puts("");
+        }
+    }
+    return 0;
+}</code></pre><details class="sample"><summary>展開自訂測資與預期輸出</summary><div class="small">輸入</div><pre>2 2
+*.
+..
+1 1
+.
+0 0</pre><div class="small">輸出</div><pre>Field #1:
+*1
+11
+
+Field #2:
+0</pre></details><div class="small">本機編譯及教材測資通過；尚未經正式評判 AC。</div><label class="done"><input data-check="10189" type="checkbox"/> 已能獨立默寫</label></article><article class="problem" data-id="10409" id="p10409"><a class="back" href="#top">回索引 ↑</a><div class="tag">第 45 題 · CPE11019</div><h2>UVa 10409 — Die Game</h2><div class="links"><a href="https://onlinejudge.org/external/104/10409.pdf" rel="noopener" target="_blank">英文原題</a>　·　<a href="https://vjudge.net/problem/UVA-10409" rel="noopener" target="_blank">VJudge 練習</a></div><p><b>題意：</b>骰子初始上面 1、北面 2、西面 3；依 north、south、east、west 指令滾動，求最後頂面。</p><p class="tip"><b>記憶口訣：</b>只記上、北、西三面；相對面之和等於 7。</p><div class="code-head"><h3>純 C 解答</h3><button onclick="copyCode(this)" type="button">複製程式</button></div><pre class="solution"><code>#include &lt;stdio.h&gt;
+int main(void) {
+    int n,t,a,b,x;
+    char s[10];
+    while(scanf("%d", &amp;n)==1 &amp;&amp; n) {
+        t=1; a=2; b=3;
+        while(n--) {
+            scanf("%9s",s); x=t;
+            if(s[0]=='n') { t=7-a; a=x; }
+            else if(s[0]=='s') { t=a; a=7-x; }
+            else if(s[0]=='e') { t=b; b=7-x; }
+            else { t=7-b; b=x; }
+        }
+        printf("%d\n",t);
+    }
+    return 0;
+}</code></pre><details class="sample"><summary>展開自訂測資與預期輸出</summary><div class="small">輸入</div><pre>1
+north
+1
+east
+2
+north
+south
+0</pre><div class="small">輸出</div><pre>5
+3
+1</pre></details><div class="small">本機編譯及教材測資通過；尚未經正式評判 AC。</div><label class="done"><input data-check="10409" type="checkbox"/> 已能獨立默寫</label></article><article class="problem" data-id="10415" id="p10415"><a class="back" href="#top">回索引 ↑</a><div class="tag">第 46 題 · CPE11020</div><h2>UVa 10415 — Eb Alto Saxophone Player</h2><div class="links"><a href="https://onlinejudge.org/external/104/10415.pdf" rel="noopener" target="_blank">英文原題</a>　·　<a href="https://vjudge.net/problem/UVA-10415" rel="noopener" target="_blank">VJudge 練習</a></div><p><b>題意：</b>給樂譜字串及每個音符需按下的手指，求 10 根手指各自從放開到按下的次數。</p><p class="tip"><b>記憶口訣：</b>字串 0/1 表指法，只計 0→1；每首歌重新歸零。</p><div class="code-head"><h3>純 C 解答</h3><button onclick="copyCode(this)" type="button">複製程式</button></div><pre class="solution"><code>#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+int main(void) {
+    char notes[]="cdefgabCDEFGAB";
+    char a[][11]={"0111001111","0111001110","0111001100",
+        "0111001000","0111000000","0110000000","0100000000",
+        "0010000000","1111001110","1111001100","1111001000",
+        "1111000000","1110000000","1100000000"};
+    char s[1000];
+    int t,i,j,k,c[10],v[10];
+    scanf("%d", &amp;t); fgets(s,sizeof(s),stdin);
+    while(t--) {
+        if(!fgets(s,sizeof(s),stdin)) s[0]=0;
+        memset(c,0,sizeof(c)); memset(v,0,sizeof(v));
+        for(i=0;s[i];i++) {
+            for(k=0;notes[k] &amp;&amp; notes[k]!=s[i];k++);
+            if(!notes[k]) continue;
+            for(j=0;j&lt;10;j++) {
+                if(a[k][j]=='1' &amp;&amp; !v[j]) c[j]++;
+                v[j]=a[k][j]-'0';
+            }
+        }
+        for(j=0;j&lt;10;j++) printf("%s%d",j?" ":"",c[j]);
+        puts("");
+    }
+    return 0;
+}</code></pre><details class="sample"><summary>展開自訂測資與預期輸出</summary><div class="small">輸入</div><pre>3
+c
+cc
+
+</pre><div class="small">第三筆測資為空白行，cc 後需再留一個空白行。</div><div class="small">輸出</div><pre>0 1 1 1 0 0 1 1 1 1
+0 1 1 1 0 0 1 1 1 1
+0 0 0 0 0 0 0 0 0 0</pre></details><div class="small">本機編譯及教材測資通過；尚未經正式評判 AC。</div><label class="done"><input data-check="10415" type="checkbox"/> 已能獨立默寫</label></article><article class="problem" data-id="118" id="p118"><a class="back" href="#top">回索引 ↑</a><div class="tag">第 47 題 · CPE23641</div><h2>UVa 118 — Mutant Flatworld Explorers</h2><div class="links"><a href="https://onlinejudge.org/external/1/118.pdf" rel="noopener" target="_blank">英文原題</a>　·　<a href="https://vjudge.net/problem/UVA-118" rel="noopener" target="_blank">VJudge 練習</a></div><p><b>題意：</b>機器人在矩形地圖依 L/R/F 移動，越界則 LOST 並留下氣味；之後機器人於相同格嘗試越界要忽略。</p><p class="tip"><b>記憶口訣：</b>方向用 NESW 索引；轉彎加減取餘數，氣味用二維陣列。</p><div class="code-head"><h3>純 C 解答</h3><button onclick="copyCode(this)" type="button">複製程式</button></div><pre class="solution"><code>#include &lt;stdio.h&gt;
+int main(void) {
+    int m,n,x,y,d,i,a,b,lost,v[51][51]={0};
+    int dx[]={0,1,0,-1},dy[]={1,0,-1,0};
+    char w[]="NESW",c,s[105];
+    scanf("%d%d", &amp;m,&amp;n);
+    while(scanf("%d%d %c", &amp;x,&amp;y,&amp;c)==3) {
+        scanf("%104s",s);
+        for(d=0;w[d]!=c;d++);
+        lost=0;
+        for(i=0;s[i];i++) {
+            if(s[i]=='L') d=(d+3)%4;
+            else if(s[i]=='R') d=(d+1)%4;
+            else {
+                a=x+dx[d]; b=y+dy[d];
+                if(a&lt;0 || a&gt;m || b&lt;0 || b&gt;n) {
+                    if(v[x][y]) continue;
+                    v[x][y]=1; lost=1; break;
+                }
+                x=a; y=b;
+            }
+        }
+        printf("%d %d %c%s\n",x,y,w[d],lost?" LOST":"");
+    }
+    return 0;
+}</code></pre><details class="sample"><summary>展開自訂測資與預期輸出</summary><div class="small">輸入</div><pre>5 3
+1 1 E
+RFRFRFRF
+3 2 N
+FRRFLLFFRRFLL
+0 3 W
+LLFFFLFLFL</pre><div class="small">輸出</div><pre>1 1 E
+3 3 N LOST
+2 3 S</pre></details><div class="small">本機編譯及教材測資通過；尚未經正式評判 AC。</div><label class="done"><input data-check="118" type="checkbox"/> 已能獨立默寫</label></article><article class="problem" data-id="11150" id="p11150"><a class="back" href="#top">回索引 ↑</a><div class="tag">第 48 題 · CPE11067</div><h2>UVa 11150 — Cola</h2><div class="links"><a href="https://onlinejudge.org/external/111/11150.pdf" rel="noopener" target="_blank">英文原題</a>　·　<a href="https://vjudge.net/problem/UVA-11150" rel="noopener" target="_blank">VJudge 練習</a></div><p><b>題意：</b>每 3 個空瓶換 1 瓶可樂，可向朋友借空瓶但須還清，求最多能喝幾瓶。</p><p class="tip"><b>記憶口訣：</b>初始 n 瓶，最多再喝 n/2 瓶（可借一瓶完成最後交換）。</p><div class="code-head"><h3>純 C 解答</h3><button onclick="copyCode(this)" type="button">複製程式</button></div><pre class="solution"><code>#include &lt;stdio.h&gt;
+int main(void) {
+    int n;
+    while(scanf("%d", &amp;n)==1)
+        printf("%d\n",n+n/2);
+    return 0;
+}</code></pre><details class="sample"><summary>展開自訂測資與預期輸出</summary><div class="small">輸入</div><pre>1
+2
+3
+10</pre><div class="small">輸出</div><pre>1
+3
+4
+15</pre></details><div class="small">本機編譯及教材測資通過；尚未經正式評判 AC。</div><label class="done"><input data-check="11150" type="checkbox"/> 已能獨立默寫</label></article><article class="problem" data-id="11321" id="p11321"><a class="back" href="#top">回索引 ↑</a><div class="tag">第 49 題 · CPE11069</div><h2>UVa 11321 — Sort! Sort!! and Sort!!!</h2><div class="links"><a href="https://onlinejudge.org/external/113/11321.pdf" rel="noopener" target="_blank">英文原題</a>　·　<a href="https://vjudge.net/problem/UVA-11321" rel="noopener" target="_blank">VJudge 練習</a></div><p><b>題意：</b>先按數字對 m 取餘數由小到大；餘數相同奇數在前且由大到小，偶數由小到大。</p><p class="tip"><b>記憶口訣：</b>C 的負餘數直接使用；比較器依三層規則判斷。</p><div class="code-head"><h3>純 C 解答</h3><button onclick="copyCode(this)" type="button">複製程式</button></div><pre class="solution"><code>#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+int m;
+int cmp(const void *x,const void *y) {
+    int a=*(const int*)x,b=*(const int*)y;
+    if(a%m!=b%m) return a%m&lt;b%m?-1:1;
+    if((a%2!=0)!=(b%2!=0)) return a%2?-1:1;
+    if(a==b) return 0;
+    if(a%2) return a&gt;b?-1:1;
+    return a&lt;b?-1:1;
+}
+int main(void) {
+    int n,i,a[10005];
+    while(scanf("%d%d", &amp;n,&amp;m)==2) {
+        printf("%d %d\n",n,m);
+        if(n==0 &amp;&amp; m==0) break;
+        for(i=0;i&lt;n;i++) scanf("%d", &amp;a[i]);
+        qsort(a,n,sizeof(a[0]),cmp);
+        for(i=0;i&lt;n;i++) printf("%d\n",a[i]);
+    }
+    return 0;
+}</code></pre><details class="sample"><summary>展開自訂測資與預期輸出</summary><div class="small">輸入</div><pre>6 3
+-4
+-1
+1
+4
+7
+2
+0 0</pre><div class="small">輸出</div><pre>6 3
+-1
+-4
+7
+1
+4
+2
+0 0</pre></details><div class="small">本機編譯及教材測資通過；尚未經正式評判 AC。</div><label class="done"><input data-check="11321" type="checkbox"/> 已能獨立默寫</label></article><footer class="small">題號與順序依 CPE 官方「一顆星選集」；中文題意、口訣及 C 程式為本手冊整理。請以原始題目為準。<br/>此檔可在瀏覽器離線開啟，原題外連需網路。默寫勾選紀錄依瀏覽器是否支援本機儲存而定。</footer></main><script>const search=document.getElementById('search');const cards=[...document.querySelectorAll('.problem')];const entries=[...document.querySelectorAll('.entry')];function filter(){const q=search.value.trim().toLowerCase();let n=0;for(let i=0;i<cards.length;i++){const c=cards[i];const visible=(!q||c.textContent.toLowerCase().includes(q));c.classList.toggle('hidden',!visible);entries[i].classList.toggle('hidden',!visible);if(visible)n++}document.getElementById('count').textContent=n+' / 49 題'}search.addEventListener('input',filter);for(const c of document.querySelectorAll('[data-check]')){try{c.checked=localStorage.getItem('cpe49-'+c.dataset.check)==='1';c.onchange=()=>localStorage.setItem('cpe49-'+c.dataset.check,c.checked?'1':'0')}catch(e){}}async function copyCode(b){const code=b.closest('article').querySelector('.solution code').textContent;try{await navigator.clipboard.writeText(code);b.textContent='已複製'}catch(e){const area=document.createElement('textarea');area.value=code;document.body.appendChild(area);area.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}area.remove();b.textContent=ok?'已複製':'請長按選取程式碼'}setTimeout(()=>b.textContent='複製程式',1800)}</script></body></html>

@@ -19,7 +19,7 @@ function starred(id){return state.stars.includes(id)}
 function toggleStar(id){state.stars=starred(id)?state.stars.filter(v=>v!==id):[...state.stars,id];save()}
 function last(id){return state.history.find(x=>x.id===id)}
 function passed(id){return state.history.some(x=>x.id===id&&x.kind==='pass')}
-function statusFor(id){let x=last(id);if(passed(id))return ['範例通過','pass'];if(x)return ['已嘗試',x.kind==='fail'?'fail':'attempt'];if(state.drafts[id]!=null)return ['編輯中','attempt'];return ['未練習','']}
+function statusFor(id){let x=last(id);if(passed(id))return ['曾通過範例','pass'];if(x)return ['已嘗試',x.kind==='fail'?'fail':'attempt'];if(state.drafts[id]!=null)return ['編輯中','attempt'];return ['未練習','']}
 function makeStatus(id){let [s,c]=statusFor(id);return node('span',s,'status '+c)}
 function makeStar(id,fn){const b=button(starred(id)?'★':'☆',()=>{toggleStar(id);fn()},'star'+(starred(id)?' on':''));b.setAttribute('aria-label',starred(id)?'取消收藏':'收藏題目');b.setAttribute('aria-pressed',String(starred(id)));return b}
 function fmtTime(t){try{return new Date(t).toLocaleString('zh-TW',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})}catch{return ''}}
@@ -64,7 +64,7 @@ async function runRemote(code,input,signal){if(!compiler){const list=await check
  if(!r||typeof r!=='object'||(!('status'in r)&&!('signal'in r)))throw Error('編譯服務沒有回傳有效執行結果');
  return {...r,compiler:compiler.name};
 }
-function showResult(el,p,r){el.replaceChildren();if(!r){el.append(node('h3','執行結果'),node('p','提交後將執行你的程式，並比對原題範例輸出。','notice'));return}el.append(node('div',r.title,'verdict '+r.kind),node('p',r.detail,'notice'));if(r.compiler)el.append(node('div','編譯器：'+r.compiler,'notice'));if(r.stdout!==undefined){let g=node('div',null,'result-grid');for(let [label,value] of [['你的輸出',r.stdout||'（無輸出）'],['原題預期輸出',p.output]]){let col=node('div');col.append(node('label',label),node('pre',value));g.append(col)}el.append(g)}}
+function showResult(el,p,r){el.replaceChildren();if(!r){el.append(node('h3','執行結果'),node('p','提交後將執行你的程式，並比對原題範例輸出。','notice'));return}el.append(node('div',r.title,'verdict '+r.kind),node('p',r.detail,'notice'));if(r.compiler)el.append(node('p','此為上次提交的結果，不代表修改後的草稿也通過。','notice'));if(r.compiler)el.append(node('div','編譯器：'+r.compiler,'notice'));if(r.stdout!==undefined){let g=node('div',null,'result-grid');for(let [label,value] of [['你的輸出',r.stdout||'（無輸出）'],['原題預期輸出',p.output]]){let col=node('div');col.append(node('label',label),node('pre',value));g.append(col)}el.append(g)}}
 function renderProblem(p){activeId=p.id;app.replaceChildren();
  const n=data.indexOf(p), top=node('div',null,'workspace-top');top.append(link('← 題庫','#problems','btn'));let nav=node('div',null,'nav-buttons');if(n>0)nav.append(link('‹ 上一題','#p/'+data[n-1].id,'btn'));if(n<data.length-1)nav.append(link('下一題 ›','#p/'+data[n+1].id,'btn'));nav.append(makeStar(p.id,()=>renderProblem(p)));top.append(nav);app.append(top);
  let heading=node('div',null,'work-heading'),labels=node('div',null,'labels');labels.append(node('span','UVa '+p.id),node('span','· '+p.cpe),node('span','· '+p.category),makeStatus(p.id));heading.append(node('div','PROBLEM '+String(n+1).padStart(2,'0')+' / '+data.length,'eyebrow'),node('h1',p.title),labels);app.append(heading);
@@ -87,7 +87,7 @@ function renderProblem(p){activeId=p.id;app.replaceChildren();
  const code=editor.value;pending=true;controller=new AbortController();let timeout=setTimeout(()=>controller.abort(),35000);run.disabled=true;cancel.hidden=false;showResult(result,p,{kind:'attempt',title:'正在編譯並執行…',detail:'正在等待外部 GCC 服務回應。'});
  try{let raw=await runRemote(code,p.input,controller.signal),r={...interpret(raw,p.output),compiler:raw.compiler};resultById[p.id]=r;state.history.unshift({id:p.id,kind:r.kind,title:r.title,time:Date.now(),compiler:r.compiler});state.history=state.history.slice(0,300);save();if(activeId===p.id)showResult(result,p,r)}
  catch(e){let r={kind:'attempt',title:'尚未取得驗證結果',detail:e.name==='AbortError'?'已停止等待或服務逾時，未判定答案。':'編譯服務不可用：'+e.message+'。可稍後重試，或下載 .c 在本機 GCC 驗證。'};resultById[p.id]=r;if(activeId===p.id)showResult(result,p,r)}
- finally{clearTimeout(timeout);pending=false;controller=null;run.disabled=false;cancel.hidden=true;if(activeId===p.id){let st=$('.work-heading .status');if(st)st.replaceWith(makeStatus(p.id));if(!document.contains(run))renderProblem(p)}}
+ finally{clearTimeout(timeout);pending=false;controller=null;run.disabled=false;cancel.hidden=true;if(activeId){const current=get(activeId);if(current&&(activeId!==p.id||!document.contains(run)))renderProblem(current);else{let st=$('.work-heading .status');if(st)st.replaceWith(makeStatus(p.id))}}}
  }
  let details=node('details',null,'answer answer-inline'),summary=node('summary','查看參考解答');details.append(summary,solutionContent(p,editor,selectTab));practice.append(details);
  answer.append(node('h2','參考解答'),solutionContent(p,editor,selectTab));selectTab(activeTab)

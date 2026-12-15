@@ -9,9 +9,11 @@ try{const x=JSON.parse(read(storeKey)||'null');if(x&&x.drafts&&Array.isArray(x.h
 function save(){if(!write(storeKey,JSON.stringify(state)))toast('瀏覽器無法儲存紀錄，本次內容僅保留於頁面。')}
 function toast(s){const t=$('#toast');t.textContent=s;t.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.hidden=true,2600)}
 function node(tag,text,cls){const x=document.createElement(tag);if(text!=null)x.textContent=text;if(cls)x.className=cls;return x}
+const paths={search:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/>',bookmark:'<path d="M6 4h12v16l-6-4-6 4z"/>',moon:'<path d="M20 15.1A8.5 8.5 0 0 1 8.9 4 8.5 8.5 0 1 0 20 15.1Z"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"/>',arrow:'<path d="M4 12h15m-6-6 6 6-6 6"/>',play:'<path d="m8 5 12 7-12 7z"/>'};
+function glyph(name){const s=document.createElementNS('http://www.w3.org/2000/svg','svg');for(const [k,v] of Object.entries({viewBox:'0 0 24 24',width:'20',height:'20',fill:'none',stroke:'currentColor','stroke-width':'1.7','stroke-linecap':'round','stroke-linejoin':'round','aria-hidden':'true'}))s.setAttribute(k,v);s.innerHTML=paths[name];return s}
 function button(text,fn,cls){let b=node('button',text,cls);b.type='button';b.addEventListener('click',fn);return b}
 function link(text,url,cls,external=false){let a=node('a',text,cls);a.href=url;if(external){a.target='_blank';a.rel='noopener noreferrer'}return a}
-function setTheme(v){document.documentElement.dataset.theme=v;$('#theme').textContent=v==='dark'?'☀':'☾';$('#theme').setAttribute('aria-label',v==='dark'?'切換淺色模式':'切換深色模式');write(themeKey,v)}
+function setTheme(v){document.documentElement.dataset.theme=v;$('#theme').replaceChildren(glyph(v==='dark'?'sun':'moon'));$('#theme').setAttribute('aria-label',v==='dark'?'切換淺色模式':'切換深色模式');write(themeKey,v)}
 setTheme(read(themeKey)==='dark'||(!read(themeKey)&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light');
 $('#theme').onclick=()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');
 function get(id){return data.find(p=>p.id===id)}
@@ -21,26 +23,26 @@ function last(id){return state.history.find(x=>x.id===id)}
 function passed(id){return state.history.some(x=>x.id===id&&x.kind==='pass')}
 function statusFor(id){let x=last(id);if(passed(id))return ['曾通過範例','pass'];if(x)return ['已嘗試',x.kind==='fail'?'fail':'attempt'];if(state.drafts[id]!=null)return ['編輯中','attempt'];return ['未練習','']}
 function makeStatus(id){let [s,c]=statusFor(id);return node('span',s,'status '+c)}
-function makeStar(id,fn){const b=button(starred(id)?'★':'☆',()=>{toggleStar(id);fn()},'star'+(starred(id)?' on':''));b.setAttribute('aria-label',starred(id)?'取消收藏':'收藏題目');b.setAttribute('aria-pressed',String(starred(id)));return b}
+function makeStar(id,fn){const b=button('',()=>{toggleStar(id);fn()},'star'+(starred(id)?' on':''));b.append(glyph('bookmark'));b.setAttribute('aria-label',starred(id)?'取消收藏':'收藏題目');b.setAttribute('aria-pressed',String(starred(id)));return b}
 function fmtTime(t){try{return new Date(t).toLocaleString('zh-TW',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})}catch{return ''}}
 function stats(){const box=node('div',null,'stats');let n=data.filter(p=>passed(p.id)).length, tried=data.filter(p=>last(p.id)).length;
  for(const [label,val,desc,progressValue] of [['原題範例通過',n+' / '+data.length,'不是正式評判 AC',n],['已提交練習',tried+' 題','實際執行過的題目',null],['收藏題目',state.stars.length+' 題','建立自己的複習清單',null]]){const s=node('div',null,'stat');s.append(node('label',label),node('strong',val));if(progressValue!=null){let p=node('progress');p.max=data.length;p.value=progressValue;p.setAttribute('aria-label','範例通過進度');s.append(p)}s.append(node('small',desc));box.append(s)}return box}
 function heading(title,desc){let h=node('div',null,'heading'),t=node('div');t.append(node('h1',title),node('p',desc));h.append(t);return h}
-function renderList(){activeId=null;app.replaceChildren();app.append(heading('CPE56 題庫','2027 年指定選集 · 56 題'));
+function renderList(){activeId=null;app.replaceChildren();const head=heading('CPE56 題庫','2027 年指定選集 · 14 個主題');const latest=get(state.lastVisited||'')||get(state.history[0]?.id||'');if(latest){const resume=link('繼續練習','#p/'+latest.id,'btn resume');resume.append(glyph('arrow'));resume.title=latest.title;head.append(resume)}app.append(head);
  let lay=node('div',null,'layout'),side=node('aside',null,'panel side'),panel=node('section',null,'panel');lay.append(side,panel);app.append(lay);
  let cats=[...new Set(data.map(p=>p.category))];side.append(stats(),node('h3','題目分類'));
  const sa=node('div');side.append(sa);
- let area=node('div',null,'search-area'),line=node('div',null,'searchline'),wrap=node('label',null,'searchwrap'),search=node('input');search.type='search';search.placeholder='搜尋題號、英文題名、分類…';search.setAttribute('aria-label','搜尋題目');search.value=query;search.autocomplete='off';wrap.append(node('span','⌕','searchicon'),search);line.append(wrap);line.append(button('清除',()=>{query='';search.value='';update()}));area.append(line);
+ let area=node('div',null,'search-area'),line=node('div',null,'searchline'),wrap=node('label',null,'searchwrap'),search=node('input');search.type='search';search.placeholder='搜尋題號、題名或關鍵字';search.setAttribute('aria-label','搜尋題目');search.value=query;search.autocomplete='off';wrap.append(glyph('search'),search);line.append(wrap);line.append(button('清除',()=>{query='';search.value='';update()}));area.append(line);
  let sel=node('select',null,'mobile-category');sel.setAttribute('aria-label','題目分類');for(let c of ['all',...cats]){let o=node('option',c==='all'?'全部分類':c);o.value=c;sel.append(o)}sel.value=category;area.append(sel);
- let f=node('div',null,'filters'),cnt=node('span',null,'filter-count');area.append(f);panel.append(area);
+ let f=node('div',null,'filters'),cnt=node('span',null,'filter-count');area.append(f);panel.append(area);cnt.setAttribute('aria-live','polite');
  let th=node('div',null,'table-head');for(let s of ['題號','題目','分類','練習狀態','收藏'])th.append(node('span',s));panel.append(th);let list=node('div');panel.append(list);
  function update(){
  sa.replaceChildren();for(let c of ['all',...cats]){let b=button('',()=>{category=c;sel.value=c;update()},'cat'+(category===c?' active':''));b.setAttribute('aria-pressed',String(category===c));b.append(node('span',c==='all'?'全部題目':c),node('span',c==='all'?data.length:data.filter(p=>p.category===c).length));sa.append(b)}
- f.replaceChildren();for(let [v,label] of [['all','全部'],['new','未練習'],['pass','範例通過'],['star','收藏']]){let b=button(label,()=>{filter=v;update()},'pill'+(filter===v?' active':''));b.setAttribute('aria-pressed',String(filter===v));f.append(b)}
- const q=query.trim().toLowerCase();const rows=data.filter(p=>(category==='all'||category===p.category)&&(filter==='all'||filter==='star'&&starred(p.id)||filter==='pass'&&passed(p.id)||filter==='new'&&!last(p.id)&&state.drafts[p.id]==null)&&(!q||[p.id,p.cpe,p.title,p.category,p.summary].join(' ').toLowerCase().includes(q)));
+ f.replaceChildren();for(let [v,label] of [['all','全部'],['new','未練習'],['draft','草稿'],['review','待複習'],['pass','範例通過'],['star','收藏']]){let b=button(label,()=>{filter=v;update()},'pill'+(filter===v?' active':''));b.setAttribute('aria-pressed',String(filter===v));f.append(b)}
+ const q=query.trim().toLowerCase();const rows=data.filter(p=>(category==='all'||category===p.category)&&(filter==='all'||filter==='star'&&starred(p.id)||filter==='pass'&&passed(p.id)||filter==='draft'&&state.drafts[p.id]!=null&&state.drafts[p.id]!==starter||filter==='review'&&!!last(p.id)&&last(p.id).kind==='fail'||filter==='new'&&!last(p.id)&&state.drafts[p.id]==null)&&(!q||[p.id,p.cpe,p.title,p.category,p.summary].join(' ').toLowerCase().includes(q)));
  cnt.textContent=rows.length+' / '+data.length+' 題';f.append(cnt);list.replaceChildren();
  if(!rows.length){list.append(node('div','找不到符合條件的題目。','empty'));return}
- for(let p of rows){let row=node('div',null,'problem-row'),col=node('div',null,'title-col'),a=link(p.title,'#p/'+p.id,'problem-title');a.append(node('small',p.cpe));col.append(a);row.append(node('span',p.id,'num'),col,node('span',p.category,'category'),makeStatus(p.id),makeStar(p.id,()=>{update();const old=$('.stats');if(old)old.replaceWith(stats())}));list.append(row)}
+ let group=null;for(let p of rows){if(p.category!==group){group=p.category;let gh=node('div',null,'group-head');gh.append(node('span',group),node('span',rows.filter(x=>x.category===group).length+' 題'));list.append(gh)}let row=node('div',null,'problem-row'),col=node('div',null,'title-col'),a=link(p.title,'#p/'+p.id,'problem-title');a.append(node('small',p.cpe));col.append(a);row.append(node('span',p.id,'num'),col,node('span',p.category,'category'),makeStatus(p.id),makeStar(p.id,()=>{update();const old=$('.stats');if(old)old.replaceWith(stats())}));list.append(row)}
  }
  search.addEventListener('input',()=>{query=search.value;update()});sel.addEventListener('change',()=>{category=sel.value;update()});update()
 }
@@ -65,9 +67,9 @@ async function runRemote(code,input,signal){if(!compiler){const list=await check
  return {...r,compiler:compiler.name};
 }
 function showResult(el,p,r){el.replaceChildren();if(!r){el.append(node('h3','執行結果'),node('p','提交後將執行你的程式，並比對原題範例輸出。','notice'));return}el.append(node('div',r.title,'verdict '+r.kind),node('p',r.detail,'notice'));if(r.compiler)el.append(node('p','此為上次提交的結果，不代表修改後的草稿也通過。','notice'));if(r.compiler)el.append(node('div','編譯器：'+r.compiler,'notice'));if(r.stdout!==undefined){let g=node('div',null,'result-grid');for(let [label,value] of [['你的輸出',r.stdout||'（無輸出）'],['原題預期輸出',p.output]]){let col=node('div');col.append(node('label',label),node('pre',value));g.append(col)}el.append(g)}}
-function renderProblem(p){activeId=p.id;app.replaceChildren();
- const n=data.indexOf(p), top=node('div',null,'workspace-top');top.append(link('← 題庫','#problems','btn'));let nav=node('div',null,'nav-buttons');if(n>0)nav.append(link('‹ 上一題','#p/'+data[n-1].id,'btn'));if(n<data.length-1)nav.append(link('下一題 ›','#p/'+data[n+1].id,'btn'));nav.append(makeStar(p.id,()=>renderProblem(p)));top.append(nav);app.append(top);
- let heading=node('div',null,'work-heading'),labels=node('div',null,'labels');labels.append(node('span','UVa '+p.id),node('span','· '+p.cpe),node('span','· '+p.category),makeStatus(p.id));heading.append(node('h1',p.id+'. '+p.title),labels);app.append(heading);
+function renderProblem(p){activeId=p.id;state.lastVisited=p.id;save();app.replaceChildren();
+ const n=data.indexOf(p), top=node('div',null,'workspace-top');top.append(link('← 題庫','#problems','btn'));let nav=node('div',null,'nav-buttons');if(n>0)nav.append(link('‹ 上一題','#p/'+data[n-1].id,'btn'));if(n<data.length-1)nav.append(link('下一題 ›','#p/'+data[n+1].id,'btn'));{const star=makeStar(p.id,()=>{star.classList.toggle('on',starred(p.id));star.setAttribute('aria-pressed',String(starred(p.id)));star.setAttribute('aria-label',starred(p.id)?'取消收藏':'收藏題目')});nav.append(star)};top.append(nav);app.append(top);
+ let heading=node('div',null,'work-heading'),labels=node('div',null,'labels');labels.append(node('span','UVa '+p.id),node('span','· '+p.cpe),node('span','· '+p.category),makeStatus(p.id));heading.append(node('div','題目 '+String(n+1).padStart(2,'0')+' / '+data.length,'eyebrow'),node('h1',p.title),labels);app.append(heading);
  let tabs=node('div',null,'mobile-tabs'),work=node('div',null,'workspace'),problem=node('section',null,'panel problem-panel'),practice=node('section',null,'panel practice-panel'),answer=node('section',null,'panel answer');app.append(work);work.append(tabs,problem,practice,answer);
  function selectTab(t){if(t==='practice'&&matchMedia('(min-width:901px)').matches)t='problem';activeTab=t;work.dataset.tab=t;$$('button',tabs).forEach(b=>{let a=b.dataset.tab===t;b.classList.toggle('active',a);b.setAttribute('aria-pressed',String(a))});if(t==='solution')answer.hidden=false}
  for(let [t,l] of [['problem','題目說明'],['practice','程式碼'],['solution','參考解答']]){let b=button(l,()=>selectTab(t));b.dataset.tab=t;tabs.append(b)}selectTab(activeTab);
@@ -80,8 +82,8 @@ function renderProblem(p){activeId=p.id;app.replaceChildren();
  editor.addEventListener('input',()=>{state.drafts[p.id]=editor.value;save()});
  editor.addEventListener('keydown',e=>{if(e.key==='Tab'&&!e.shiftKey&&!e.ctrlKey&&!e.altKey&&!e.metaKey){e.preventDefault();let a=editor.selectionStart,b=editor.selectionEnd;editor.setRangeText('    ',a,b,'end');editor.dispatchEvent(new Event('input'))}});
  let actions=node('div',null,'actions'),result=node('div',null,'result');result.setAttribute('aria-live','polite');result.setAttribute('aria-atomic','true');
- let run=button('▶ 執行範例',submit,'primary'),cancel=button('停止等待',()=>controller?.abort());cancel.hidden=!pending;run.disabled=pending;
- actions.append(run,cancel,button('重設',()=>{if(editor.value!==starter&&!confirm('清除目前草稿？'))return;editor.value=starter;editor.dispatchEvent(new Event('input'))}),button('下載 .c',()=>downloadCode(p,editor.value)));
+ let run=button('執行範例',submit,'primary run-button'),cancel=button('停止等待',()=>controller?.abort());cancel.hidden=!pending;run.disabled=pending;
+ run.prepend(glyph('play'));actions.append(run,cancel,button('重設',()=>{if(editor.value!==starter&&!confirm('清除目前草稿？'))return;editor.value=starter;editor.dispatchEvent(new Event('input'))}),button('下載 .c',()=>downloadCode(p,editor.value)));
  practice.append(actions,node('p','程式碼與範例輸入將送往 Wandbox 執行。草稿和紀錄僅存在此瀏覽器；請勿輸入個資。','notice'),result);showResult(result,p,resultById[p.id]);
  async function submit(){if(pending)return;if(!editor.value.trim()){toast('請先輸入程式碼');return}if(editor.value.length>60000){toast('程式碼超出 60,000 字元限制');return}
  const code=editor.value;pending=true;controller=new AbortController();let timeout=setTimeout(()=>controller.abort(),35000);run.disabled=true;cancel.hidden=false;showResult(result,p,{kind:'attempt',title:'正在編譯並執行…',detail:'正在等待外部 GCC 服務回應。'});

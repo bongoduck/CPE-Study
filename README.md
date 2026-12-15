@@ -22,4 +22,3 @@ Settings → Pages → Deploy from a branch → main / (root)。
 
 ## 架構
 index.html：語意化頁面殼；app.css：主題與響應式；app.js：路由、UI、狀態及編譯服務；problems.json：56 題資料。
-正式商用公開評判仍需具備隔離、限流、監控的專用後端、合法測資、正式評判測試和跨瀏覽器驗收。

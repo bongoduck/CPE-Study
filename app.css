@@ -6,3 +6,167 @@
 @media(max-width:600px){.topbar{height:64px;padding:0 12px;gap:12px}.brand{font-size:17px;gap:7px;letter-spacing:-.4px}.brand small{display:none}.mark{width:30px;height:30px;font-size:12px;border-radius:8px}.topbar nav{gap:12px}.topbar nav a{font-size:12px}.topbar .optional{display:none}.icon-button{width:36px;min-height:36px}main{padding:20px 11px 28px}.heading{align-items:flex-start;gap:8px;margin-bottom:15px}.heading h1{font-size:27px}.heading p{font-size:12px}.stats{gap:7px;margin-bottom:13px}.stat{padding:11px 9px;border-radius:12px}.stat label{font-size:10px}.stat strong{font-size:25px;margin:4px 0}.stat small{font-size:10px}.search-area{padding:12px}.filter-count{margin-left:0}.table-head{display:none}.problem-row{grid-template-columns:45px minmax(0,1fr) 37px;gap:3px 8px;padding:12px}.problem-row .num{grid-row:1/3;font-size:11px}.problem-row .title-col{grid-column:2}.problem-row .category{grid-column:2;grid-row:2;font-size:11px}.problem-row .status{grid-column:2;grid-row:3;font-size:11px}.problem-row .star{grid-column:3;grid-row:1/4}.problem-title{font-size:14px}.problem-title small{font-size:10px}.workspace-top{gap:7px;margin-bottom:10px}.workspace-top .btn,.workspace-top button{font-size:12px;padding:6px 10px;min-height:36px}.work-heading h1{font-size:26px}.workspace section{padding:13px}.editor{font-size:16px;padding:10px;min-height:290px}.result-grid{grid-template-columns:1fr}pre{font-size:12px;padding:10px}.actions button,.actions .btn{font-size:13px;padding:8px 10px}.footer{padding:12px;flex-wrap:wrap;font-size:11px}.history-row{padding:12px;gap:8px}.history-row .status{font-size:11px}}
 @media(max-width:350px){.topbar{gap:6px;padding:0 8px}.topbar nav{gap:7px}.brand{font-size:15px}.mark{width:25px;height:25px}.stat label{font-size:9px}.search-area{padding:9px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* CPE Study — neutral coding workspace */
+:root{color-scheme:light;--bg:#fafafa;--panel:#fff;--sub:#f3f4f6;--ink:#202124;--muted:#71717a;--line:#e5e7eb;--accent:#d97706;--accent-soft:#fff4df;--accent-ink:#92500d;--warn:#b45309;--bad:#dc2626;--shadow:none;--code:#fafafa;--code-ink:#24292f;--radius:9px;--success:#15803d;--hover:#f4f4f5;--stripe:#f7f7f8}
+[data-theme=dark]{color-scheme:dark;--bg:#18181b;--panel:#232326;--sub:#2d2d30;--ink:#ededee;--muted:#a1a1aa;--line:#3b3b40;--accent:#ffa116;--accent-soft:#44351e;--accent-ink:#ffc16a;--warn:#fbbf24;--bad:#f87171;--shadow:none;--code:#1e1e20;--code-ink:#e5e7eb;--success:#4ade80;--hover:#303034;--stripe:#29292c}
+body{font-size:14px;line-height:1.6;letter-spacing:0}
+a{color:var(--accent-ink)}
+.topbar{height:60px;gap:30px;background:var(--panel);padding:0 max(22px,calc((100% - 1200px)/2));position:sticky;top:0;z-index:5}
+.brand{font-size:20px;font-weight:730;letter-spacing:-.65px;gap:8px}
+.brand-accent{color:var(--ink);font-weight:580}
+.mark{width:32px;height:32px;color:var(--accent);background:transparent;border-radius:0}
+.topbar nav{margin-left:0;gap:25px;height:100%}
+.topbar nav a{display:flex;align-items:center;position:relative;height:100%;font-weight:550}
+.topbar nav a.active{color:var(--ink);font-weight:680}
+.topbar nav a.active:after{content:"";position:absolute;height:2px;background:var(--ink);bottom:0;left:0;right:0;border-radius:2px}
+#theme{margin-left:auto;border:0;background:transparent;color:var(--muted)}
+main{max-width:1240px;padding:32px 22px 42px}
+.heading{margin-bottom:25px;align-items:center}
+.heading h1{font-size:30px;letter-spacing:-.75px;font-weight:730;margin:0}
+.heading p{font-size:13px;margin-top:7px}
+.layout{grid-template-columns:228px minmax(0,1fr);gap:28px}
+.side{padding:0;background:transparent;border:0;top:80px}
+.side h3{font-size:12px;font-weight:650;padding:16px 10px 8px;color:var(--muted)}
+.side .stats{display:flex;flex-direction:column;gap:0;margin:0 0 8px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:5px 15px}
+.side .stat{padding:12px 0;border:0;border-radius:0;display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 10px}
+.side .stat+.stat{border-top:1px solid var(--line)}
+.side .stat label{font-weight:550;color:var(--muted);font-size:12px}
+.side .stat strong{font-size:18px;margin:0;text-align:right;letter-spacing:-.3px}
+.side .stat small{display:none}
+.side .stat progress{grid-column:1/-1;height:5px;margin:3px 0}
+progress{accent-color:var(--success)}
+progress::-webkit-progress-value{background:var(--success)}
+progress::-moz-progress-bar{background:var(--success)}
+.cat{font-size:13px;font-weight:500;min-height:35px;padding:7px 10px;border-radius:6px}
+.cat.active{background:var(--sub);color:var(--ink);font-weight:700}
+.cat:hover{background:var(--hover)}
+.panel{border-radius:10px;box-shadow:none}
+.layout>section.panel{background:transparent;border:0}
+.search-area{padding:0 0 16px;border:0}
+.searchline{gap:10px}
+.searchwrap{background:var(--panel);border:1px solid var(--line);border-radius:7px;padding:0 12px}
+.searchwrap input{padding:10px 0;font-size:14px}
+.searchicon{font-size:20px}
+button,.btn{min-height:36px;font-size:13px;padding:7px 12px;border-radius:7px;font-weight:600}
+.filters{margin-top:12px}
+.pill{border:0;background:var(--sub);border-radius:6px;font-size:12px;min-height:30px;padding:5px 12px;color:var(--muted)}
+.pill.active{background:var(--ink);color:var(--panel)}
+.table-head,.problem-row{grid-template-columns:68px minmax(0,1fr) 114px 100px 42px;gap:12px;padding:12px 15px}
+.table-head{font-size:12px;font-weight:550;background:transparent;border-bottom:1px solid var(--line);padding-top:9px;padding-bottom:9px}
+.problem-row{min-height:58px;border:0;border-radius:6px;margin:0}
+.problem-row:nth-child(odd){background:var(--stripe)}
+.problem-row:hover{background:var(--hover)}
+.problem-title{font-weight:560;font-size:14px}
+.problem-title:hover{color:var(--accent);text-decoration:none}
+.problem-title small{font-size:11px;color:var(--muted);margin-top:3px}
+.status.pass,.verdict.pass{color:var(--success)}
+.status:before{width:6px;height:6px;flex-basis:6px}
+.status:not(.pass):not(.fail):not(.attempt):before{background:transparent;border:1px solid var(--muted)}
+.star{font-size:21px;color:var(--muted)}
+.star.on{color:var(--accent)}
+.footer{max-width:1240px;border-top:1px solid var(--line);padding:16px 22px;color:var(--muted)}
+/* Full width desktop solving view */
+.solving .topbar{position:relative}
+.solving main{max-width:none;padding:12px 16px 22px;min-height:calc(100vh - 110px)}
+.solving .footer{max-width:none;padding:10px 16px}
+.workspace-top{margin:0 0 12px;gap:8px}
+.workspace-top .btn,.workspace-top button{border:0;background:var(--sub);border-radius:6px;min-height:32px;padding:5px 11px;font-size:12px;color:var(--ink)}
+.workspace-top .nav-buttons{gap:6px}
+.work-heading{margin:0 0 13px;padding:0 2px}
+.work-heading h1{font-size:23px;letter-spacing:-.35px;margin:0 0 5px;font-weight:700}
+.work-heading .labels{font-size:12px;gap:10px}
+.workspace{gap:10px;align-items:start;grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr)}
+.workspace section{padding:18px;min-width:0}
+.workspace .panel{border:1px solid var(--line);background:var(--panel)}
+.workspace .panel-head{border-bottom:1px solid var(--line);padding:0 0 12px;margin-bottom:15px}
+.panel-head h2{font-size:14px;font-weight:650}
+.panel-head .btn{min-height:30px;padding:4px 8px;border:0;color:var(--muted);font-size:12px}
+.description{font-size:15px;line-height:1.8}
+.sample-label{color:var(--ink);font-size:13px;font-weight:650;margin-top:20px}
+.sample-label button{border:0;background:transparent;color:var(--muted);font-size:12px}
+pre{border-radius:7px;font-size:13px;padding:12px 13px;background:var(--sub);line-height:1.7}
+pre.code{background:var(--code);border:1px solid var(--line)}
+.editor{height:clamp(320px,48vh,620px);min-height:270px;line-height:1.75;border:1px solid var(--line);border-radius:6px;padding:14px 16px;background:var(--code);color:var(--code-ink);font-size:14px;caret-color:var(--accent)}
+.file-tab{background:var(--sub);color:var(--muted);padding:5px 8px;border-radius:5px;font-size:11px}
+.actions{align-items:center;gap:7px}
+.actions .primary{flex:0 1 auto;background:var(--success);color:#fff;border-color:var(--success);font-size:13px;min-height:36px}
+[data-theme=dark] .actions .primary{color:#102a18}
+.primary{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+.primary:hover:not(:disabled),.primary.btn:hover{background:var(--ink);filter:brightness(.9)}
+.actions .primary:hover:not(:disabled){background:var(--success)}
+.result{margin-top:18px;padding:15px 0 0;border-top:1px solid var(--line)}
+.result h3{font-size:14px}
+.result .verdict{font-size:19px}
+.result-grid{gap:9px}
+.hint{background:var(--sub);color:var(--ink);border:1px solid var(--line);font-size:12px;padding:12px;margin-top:20px}
+.hint .btn{margin-top:9px;min-height:30px;padding:4px 9px;color:var(--accent-ink)}
+.notice{font-size:12px;color:var(--muted)}
+.mobile-tabs{display:flex;gap:18px;align-items:center;padding:0 12px;background:var(--panel);border:1px solid var(--line);border-radius:9px 9px 0 0;margin:0;min-width:0}
+.mobile-tabs button{border:0;background:transparent;color:var(--muted);padding:11px 6px;min-height:42px;border-radius:0;font-weight:550;font-size:13px;position:relative;flex:0 1 auto}
+.mobile-tabs button.active{color:var(--ink);font-weight:700;background:transparent;box-shadow:none}
+.mobile-tabs button.active:after{content:"";position:absolute;height:2px;background:var(--accent);left:6px;right:6px;bottom:0}
+@media(min-width:901px){
+ .workspace{grid-template-areas:"tabs practice" "left practice";grid-template-rows:auto 1fr;column-gap:10px;row-gap:0;align-items:stretch}
+ .workspace>.mobile-tabs{grid-area:tabs;border-bottom:0;gap:20px}
+ .workspace>.mobile-tabs button[data-tab=practice]{display:none}
+ .workspace[data-tab=practice]>.mobile-tabs button[data-tab=problem]{color:var(--ink)}
+ .workspace>.problem-panel,.workspace>.answer{grid-area:left;align-self:stretch;border-top:1px solid var(--line);border-radius:0 0 9px 9px;min-height:calc(100vh - 255px)}
+ .workspace>.practice-panel{grid-area:practice;align-self:start;min-height:calc(100vh - 215px)}
+ .workspace>.answer{display:none;margin:0}
+ .workspace[data-tab=solution]>.answer{display:block}
+ .workspace[data-tab=solution]>.problem-panel{display:none}
+ .workspace .answer-inline{display:none}
+}
+@media(max-width:900px){
+ .topbar{padding:0 16px;gap:20px}
+ .layout{grid-template-columns:minmax(0,1fr);gap:0}
+ .side{display:none}
+ .mobile-category{display:block;width:100%;border-radius:7px;min-height:38px}
+ .workspace{display:flex;flex-direction:column;gap:0}
+ .workspace>.mobile-tabs{width:100%;justify-content:space-around;gap:8px}
+ .workspace>.mobile-tabs button{flex:1}
+ .workspace>section{width:100%;border-radius:0 0 9px 9px}
+ .workspace>.answer{display:none;margin:0}
+ .workspace[data-tab=solution]>.answer{display:block}
+ .workspace .answer-inline{display:none}
+ .workspace[data-tab=problem]>.practice-panel,.workspace[data-tab=practice]>.problem-panel,.workspace[data-tab=solution]>.problem-panel,.workspace[data-tab=solution]>.practice-panel{display:none}
+ .solving main{padding:10px 10px 25px}
+}
+@media(max-width:600px){
+ .topbar{height:54px;padding:0 11px;gap:12px}
+ .brand{font-size:17px;gap:3px}
+ .mark{width:26px;height:26px}
+ .mark svg{width:24px;height:24px}
+ .topbar nav{gap:14px;margin-left:auto}
+ .topbar nav a{font-size:12px}
+ #theme{margin-left:0;width:32px}
+ main{padding:22px 13px 28px}
+ .heading{margin-bottom:18px}
+ .heading h1{font-size:25px}
+ .heading p{font-size:12px}
+ .searchwrap input{font-size:16px;padding:9px 0}
+ .search-area{padding-bottom:12px}
+ .table-head{display:none}
+ .problem-row{grid-template-columns:44px minmax(0,1fr) 34px;gap:3px 8px;padding:10px 9px;min-height:64px}
+ .problem-row .num{grid-row:1/3;align-self:start;margin-top:3px}
+ .problem-row .category{grid-row:2;grid-column:2}
+ .problem-row .status{grid-row:3;grid-column:2}
+ .problem-row .star{grid-column:3;grid-row:1/4}
+ .problem-title{font-size:14px}
+ .problem-title small{font-size:10px}
+ .stats{gap:6px}
+ .stat{padding:9px 8px;border-radius:7px}
+ .stat strong{font-size:22px}
+ .stat label{font-size:10px}
+ .stat small{font-size:10px}
+ .solving main{padding:10px 9px 24px}
+ .work-heading h1{font-size:21px;line-height:1.35}
+ .workspace section{padding:13px}
+ .editor{font-size:16px;padding:12px 9px;height:350px}
+ .actions .primary{flex:1 1 auto}
+ .result-grid{grid-template-columns:minmax(0,1fr)}
+ pre{font-size:12px;padding:10px}
+ .footer{padding:12px 13px}
+}
+@media(max-width:350px){.topbar{gap:7px;padding:0 8px}.brand{font-size:15px}.topbar nav{gap:9px}.mark{width:22px}.mark svg{width:22px}.workspace section{padding:10px}}
